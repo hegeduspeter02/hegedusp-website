@@ -29,5 +29,13 @@
   },
   "personal": {
     "website": "Személyes weboldal"
+  },
+  "login": {
+    "google": "Bejelentkezés Google-fiókkal",
+    "signOut": "Kijelentkezés",
+    "signedInAs": "Bejelentkezve mint",
+    "unauthorized": "Ez a fiók nem rendelkezik adminisztrátori hozzáféréssel!",
+    "error": "A bejelentkezés sikertelen. Próbáld újra.",
+    "authorizedOnly": "Csak admin bejelentkezés engedélyezett!"
   }
 }

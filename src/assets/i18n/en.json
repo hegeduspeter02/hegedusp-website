@@ -29,5 +29,13 @@
   },
   "personal": {
     "website": "Personal website"
+  },
+  "login": {
+    "google": "Sign in with Google",
+    "signOut": "Sign out",
+    "signedInAs": "Signed in as",
+    "unauthorized": "This account does not have admin access!",
+    "error": "Sign-in failed. Please try again.",
+    "authorizedOnly": "Only admin login is allowed!"
   }
 }
