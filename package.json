@@ -31,6 +31,7 @@
     "@jsverse/transloco-schematics": "^8.4.0",
     "@primeuix/themes": "^3.1.1",
     "flag-icons": "^7.6.0",
+    "github-slugger": "^2.0.0",
     "primeicons": "^8.0.2",
     "primeng": "^22.1.5",
     "rxjs": "~7.8.2",

@@ -27,7 +27,7 @@ export class Login {
     try {
       await this.authService.signInWithGoogle();
       await this.router.navigate([
-        '/',
+        'admin/dashboard',
       ]);
     } catch (e) {
       const code = (
@@ -47,9 +47,5 @@ export class Login {
     } finally {
       this.loading.set(false);
     }
-  }
-
-  protected signOut() {
-    return this.authService.signOut();
   }
 }

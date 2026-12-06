@@ -21,7 +21,8 @@
         "useImportType": "off"
       },
       "a11y": {
-        "noSvgWithoutTitle": "off"
+        "noSvgWithoutTitle": "off",
+        "useValidAnchor": "off"
       }
     }
   },

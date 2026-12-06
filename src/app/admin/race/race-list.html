@@ -1,0 +1,94 @@
+<app-table-card
+  [heading]="'admin.races' | transloco"
+  [addLabel]="'admin.addRace' | transloco"
+  (add)="form()"
+>
+  <p-table
+    [value]="raceService.races()"
+    dataKey="id"
+    [paginator]="true"
+    [rows]="25"
+    [scrollable]="true"
+    sortField="date"
+    [sortOrder]="-1"
+    size="small"
+  >
+    <ng-template #header>
+      <tr>
+        <th pSortableColumn="date">
+          {{ 'portfolio.chipTiming.table.date' | transloco }}
+          <p-sorticon field="date" />
+        </th>
+        <th pSortableColumn="name">
+          {{ 'portfolio.chipTiming.table.name' | transloco }}
+          <p-sorticon field="name" />
+        </th>
+        <th pSortableColumn="location">
+          {{ 'portfolio.chipTiming.table.location' | transloco }}
+          <p-sorticon field="location" />
+        </th>
+        <th>{{ 'portfolio.chipTiming.table.type' | transloco }}</th>
+        <th>{{ 'admin.resultUrl' | transloco }}</th>
+        <th></th>
+      </tr>
+    </ng-template>
+    <ng-template #body let-race>
+      <tr>
+        <td class="whitespace-nowrap">{{ race.date | date: 'yyyy-MM-dd' }}</td>
+        <td>{{ race.name }}</td>
+        <td>{{ race.location }}</td>
+        <td>
+          @if (typeById().get(race.type); as type) {
+          {{ typeLabels.label(type) }}
+          } @else {
+          {{ race.type }}
+          }
+        </td>
+        <td>
+          @if (race.resultUrl) {
+          <a
+            [href]="race.resultUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-emerald-400 hover:underline block max-w-48 truncate"
+            [title]="race.resultUrl"
+          >
+            {{ race.resultUrl }}
+          </a>
+          }
+        </td>
+        <td class="whitespace-nowrap">
+          <button
+            pButton
+            type="button"
+            text
+            iconOnly
+            (click)="form(race)"
+            [attr.aria-label]="'admin.edit' | transloco"
+          >
+            <i class="pi pi-pencil"></i>
+          </button>
+          <button
+            pButton
+            type="button"
+            severity="danger"
+            text
+            iconOnly
+            (click)="confirmDelete(race)"
+            [attr.aria-label]="'admin.delete' | transloco"
+          >
+            <i class="pi pi-trash"></i>
+          </button>
+        </td>
+      </tr>
+    </ng-template>
+    <ng-template #emptymessage>
+      <tr>
+        <td colspan="7">
+          {{ 'portfolio.chipTiming.table.empty' | transloco }}
+        </td>
+      </tr>
+    </ng-template>
+  </p-table>
+</app-table-card>
+<app-race-form [race]="editing()" [(visible)]="formVisible" />

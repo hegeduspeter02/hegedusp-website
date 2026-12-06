@@ -1,7 +1,7 @@
 <div class="absolute top-0 right-0 p-4 z-50">
   <p-select
     [options]="langs"
-    [ngModel]="selectedLang()"
+    [ngModel]="transloco.activeLang()"
     (ngModelChange)="changeLang($event)"
     optionLabel="name"
     optionValue="code"

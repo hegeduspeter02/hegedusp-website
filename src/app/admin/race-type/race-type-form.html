@@ -1,0 +1,53 @@
+<app-form-dialog
+  [(visible)]="visible"
+  [header]="(type() ? 'admin.editType' : 'admin.addType') | transloco"
+  [form]="form"
+>
+  <div class="flex flex-col gap-1">
+    <label for="en">{{ 'admin.typeNameEn' | transloco }}</label>
+    <input
+      pInputText
+      fluid
+      id="en"
+      [formField]="form.en"
+      [class.p-invalid]="form.en().touched() && form.en().invalid()"
+    >
+    <app-field-errors [field]="form.en()" />
+  </div>
+  <div class="flex flex-col gap-1">
+    <label for="hu">{{ 'admin.typeNameHu' | transloco }}</label>
+    <input
+      pInputText
+      fluid
+      id="hu"
+      [formField]="form.hu"
+      [class.p-invalid]="form.hu().touched() && form.hu().invalid()"
+    >
+    <app-field-errors [field]="form.hu()" />
+  </div>
+  <div class="flex flex-col gap-1">
+    <label for="color">{{ 'admin.color' | transloco }}</label>
+    <p-select
+      inputId="color"
+      fluid
+      appendTo="body"
+      panelStyleClass="app-dark"
+      [formField]="form.color"
+      [invalid]="form.color().touched() && form.color().invalid()"
+      [options]="colors()"
+    >
+      <ng-template #selectedItem #item let-color>
+        @if (color) {
+        <div class="flex items-center gap-2">
+          <span
+            class="inline-block size-3 rounded-full"
+            [style.background]="'var(--p-' + color + '-500)'"
+          ></span>
+          <span>{{ color }}</span>
+        </div>
+        }
+      </ng-template>
+    </p-select>
+    <app-field-errors [field]="form.color()" />
+  </div>
+</app-form-dialog>

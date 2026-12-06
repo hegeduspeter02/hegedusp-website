@@ -33,9 +33,48 @@
   "login": {
     "google": "Bejelentkezés Google-fiókkal",
     "signOut": "Kijelentkezés",
-    "signedInAs": "Bejelentkezve mint",
     "unauthorized": "Ez a fiók nem rendelkezik adminisztrátori hozzáféréssel!",
     "error": "A bejelentkezés sikertelen. Próbáld újra.",
     "authorizedOnly": "Csak admin bejelentkezés engedélyezett!"
+  },
+  "admin": {
+    "title": "Admin vezérlőpult",
+    "home": "Főoldal",
+    "races": "Versenyek",
+    "raceTypes": "Verseny típusok",
+    "addRace": "Verseny hozzáadása",
+    "addType": "Típus hozzáadása",
+    "typeName": "Típus neve",
+    "typeNameEn": "Típus neve (angol)",
+    "typeNameHu": "Típus neve (magyar)",
+    "color": "Szín",
+    "resultUrl": "Eredmény link",
+    "delete": "Törlés",
+    "cancel": "Mégse",
+    "saved": "Sikeres mentés",
+    "error": "A művelet sikertelen",
+    "invalidTypeId": "A típus nevéből nem hozható létre azonosító",
+    "duplicateTypeId": "Már létezik ilyen azonosítójú versenytípus",
+    "typeInUse": "Nem törölhető: van ilyen típusú verseny",
+    "errors": {
+      "required": "A mező kitöltése kötelező",
+      "url": "Adj meg érvényes http(s) linket"
+    },
+    "edit": "Szerkesztés",
+    "save": "Mentés",
+    "editRace": "Verseny szerkesztése",
+    "editType": "Típus szerkesztése"
+  },
+  "confirm": {
+    "header": "Megerősítés",
+    "accept": "Megerősítés",
+    "cancel": "Mégse",
+    "delete": "Törlöd ezt: \"{{name}}\"?",
+    "success": "Sikeres művelet",
+    "error": "A művelet sikertelen"
+  },
+  "footer": {
+    "admin": "Admin",
+    "rights": "Minden jog fenntartva."
   }
 }

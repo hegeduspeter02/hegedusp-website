@@ -1,9 +1,10 @@
 import { DOCUMENT } from '@angular/common';
 import { Component, effect, inject } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
 import { Title } from '@angular/platform-browser';
 import { RouterOutlet } from '@angular/router';
 import { TranslocoService, translateSignal } from '@jsverse/transloco';
+import { ConfirmDialogModule } from 'primeng/confirmdialog';
+import { ToastModule } from 'primeng/toast';
 import { LanguageSwitcher } from './language-switcher/language-switcher';
 
 @Component({
@@ -11,6 +12,8 @@ import { LanguageSwitcher } from './language-switcher/language-switcher';
   imports: [
     LanguageSwitcher,
     RouterOutlet,
+    ConfirmDialogModule,
+    ToastModule,
   ],
   templateUrl: './app.html',
   styleUrl: './app.css',
@@ -18,7 +21,7 @@ import { LanguageSwitcher } from './language-switcher/language-switcher';
 export class App {
   private readonly title = inject(Title);
   private readonly document = inject(DOCUMENT);
-  private readonly activeLang = toSignal(inject(TranslocoService).langChanges$);
+  private readonly transloco = inject(TranslocoService);
   private readonly websiteLabel = translateSignal('personal.website');
 
   constructor() {
@@ -26,7 +29,7 @@ export class App {
       this.title.setTitle(`Hegedűs Péter | ${this.websiteLabel()}`);
     });
     effect(() => {
-      this.document.documentElement.lang = this.activeLang() ?? '';
+      this.document.documentElement.lang = this.transloco.activeLang();
     });
   }
 }

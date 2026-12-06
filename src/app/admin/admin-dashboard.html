@@ -1,0 +1,21 @@
+<div class="min-h-screen bg-zinc-950 p-4 sm:p-8 app-dark">
+  <div class="mx-auto max-w-6xl flex flex-col gap-8">
+    <div class="flex flex-col items-start gap-5">
+      <h1 class="text-2xl font-semibold text-white max-sm:w-min">
+        {{ 'admin.title' | transloco }}
+      </h1>
+      <div class="flex flex-wrap gap-2">
+        <button pButton type="button" severity="secondary" routerLink="/">
+          <i class="pi pi-home"></i>
+          {{ 'admin.home' | transloco }}
+        </button>
+        <button pButton type="button" severity="secondary" (click)="signOut()">
+          <i class="pi pi-sign-out"></i>
+          {{ 'login.signOut' | transloco }}
+        </button>
+      </div>
+    </div>
+    <app-race-list />
+    <app-race-type-list />
+  </div>
+</div>

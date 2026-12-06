@@ -1,23 +1,7 @@
 <div
   class="app-dark relative flex flex-col items-center justify-center gap-6 min-h-screen px-6 bg-zinc-950"
 >
-  @if (authService.user(); as user) {
-  <p-message severity="secondary" size="large" icon="pi pi-user">
-    <div class="flex items-center gap-4">
-      <span>
-        {{ 'login.signedInAs' | transloco }}
-        {{ user.displayName ?? user.email }}
-      </span>
-      <button
-        type="button"
-        class="underline cursor-pointer text-emerald-500"
-        (click)="signOut()"
-      >
-        {{ 'login.signOut' | transloco }}
-      </button>
-    </div>
-  </p-message>
-  } @else if (authService.user() === null) {
+  @if (authService.user() === null) {
   <div class="absolute top-6 px-6">
     <p-message severity="info" icon="pi pi-info-circle">
       {{ 'login.authorizedOnly' | transloco }}

@@ -18,11 +18,12 @@
     </div>
 
     <p-card
-      class="app-dark min-w-0 w-full max-w-4xl self-start lg:flex-initial border border-white/15 bg-black/20 backdrop-blur-xl shadow-2xl rounded-2xl"
+      class="app-dark w-full max-w-4xl border border-white/15 backdrop-blur-xl"
       [dt]="{
         root: { background: 'transparent' }, body: { padding: '1rem' } }"
     >
       <div class="flex flex-col gap-4">
+        @if (yearOptions().length) {
         <div class="overflow-x-auto">
           <p-selectbutton
             [options]="yearOptions()"
@@ -31,17 +32,18 @@
             [allowEmpty]="false"
             [ariaLabel]="'portfolio.chipTiming.table.year' | transloco"
             [pt]="{
-              root: {
-                class: 'bg-black/25 border border-white/10 rounded-xl p-1 gap-1'
-              },
-              pcToggleButton: {
                 root: {
-                  class: 'bg-transparent border-0 rounded-lg'
-                }
-              }
-            }"
+                  class: 'bg-black/25 border border-white/10 rounded-xl p-1 gap-1',
+                },
+                pcToggleButton: {
+                  root: {
+                    class: 'bg-transparent border-0 rounded-lg',
+                  },
+                },
+              }"
           />
         </div>
+        }
 
         <p-table
           [value]="filteredRaces()"
@@ -67,18 +69,34 @@
           </ng-template>
           <ng-template #body let-race>
             <tr>
-              <td>{{ race.date | date: 'yyyy-MM-dd' }}</td>
+              <td class="whitespace-nowrap">
+                {{ race.date | date: 'yyyy-MM-dd' }}
+              </td>
               <td>
+                @if (resultLink(race); as link) {
                 <a
                   class="text-emerald-500 hover:underline font-semibold"
-                  href="https://www.raceresult.hu/{{ selectedLang() === 'hu' ? 'hu' : 'en' }}/event/show/{{race.enevezesId}}"
+                  [href]="link"
                   target="_blank"
+                  rel="noopener noreferrer"
                 >
                   {{ race.name }}
                 </a>
+                } @else {
+                <span class="font-semibold">{{ race.name }}</span>
+                }
               </td>
               <td>{{ race.location }}</td>
-              <td>{{ race.type }}</td>
+              <td>
+                @if (raceTypeService.byId().get(race.type); as type) {
+                <app-race-type-tag
+                  [color]="type.color"
+                  [label]="typeLabels.label(type)"
+                />
+                } @else {
+                {{ race.type }}
+                }
+              </td>
             </tr>
           </ng-template>
           <ng-template #emptymessage>

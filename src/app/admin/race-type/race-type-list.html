@@ -1,0 +1,59 @@
+<app-table-card
+  [heading]="'admin.raceTypes' | transloco"
+  [addLabel]="'admin.addType' | transloco"
+  (add)="form()"
+>
+  <p-table
+    [value]="sortedTypes()"
+    dataKey="id"
+    [scrollable]="true"
+    size="small"
+  >
+    <ng-template #header>
+      <tr>
+        <th>{{ 'admin.typeName' | transloco }}</th>
+        <th>{{ 'admin.color' | transloco }}</th>
+        <th></th>
+      </tr>
+    </ng-template>
+    <ng-template #body let-type>
+      <tr>
+        <td>{{ typeLabels.label(type) }}</td>
+        <td>
+          <app-race-type-tag [color]="type.color" [label]="type.color" />
+        </td>
+        <td class="whitespace-nowrap">
+          <button
+            pButton
+            type="button"
+            text
+            iconOnly
+            (click)="form(type)"
+            [attr.aria-label]="'admin.edit' | transloco"
+          >
+            <i class="pi pi-pencil"></i>
+          </button>
+          <button
+            pButton
+            type="button"
+            severity="danger"
+            text
+            iconOnly
+            (click)="confirmDelete(type)"
+            [attr.aria-label]="'admin.delete' | transloco"
+          >
+            <i class="pi pi-trash"></i>
+          </button>
+        </td>
+      </tr>
+    </ng-template>
+    <ng-template #emptymessage>
+      <tr>
+        <td colspan="3">
+          {{ 'portfolio.chipTiming.table.empty' | transloco }}
+        </td>
+      </tr>
+    </ng-template>
+  </p-table>
+</app-table-card>
+<app-race-type-form [type]="editing()" [(visible)]="formVisible" />

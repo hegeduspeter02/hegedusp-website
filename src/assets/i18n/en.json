@@ -33,9 +33,48 @@
   "login": {
     "google": "Sign in with Google",
     "signOut": "Sign out",
-    "signedInAs": "Signed in as",
     "unauthorized": "This account does not have admin access!",
     "error": "Sign-in failed. Please try again.",
     "authorizedOnly": "Only admin login is allowed!"
+  },
+  "admin": {
+    "title": "Admin dashboard",
+    "home": "Home",
+    "races": "Races",
+    "raceTypes": "Race types",
+    "addRace": "Add race",
+    "addType": "Add type",
+    "typeName": "Type name",
+    "typeNameEn": "Type name (English)",
+    "typeNameHu": "Type name (Hungarian)",
+    "color": "Color",
+    "resultUrl": "Result link",
+    "delete": "Delete",
+    "cancel": "Cancel",
+    "saved": "Successfully saved",
+    "error": "Operation failed",
+    "invalidTypeId": "The type name cannot be used to create an ID",
+    "duplicateTypeId": "A race type with this ID already exists",
+    "typeInUse": "Cannot delete: there are races with this type",
+    "errors": {
+      "required": "This field is required",
+      "url": "Enter a valid http(s) link"
+    },
+    "edit": "Edit",
+    "save": "Save",
+    "editRace": "Edit race",
+    "editType": "Edit type"
+  },
+  "confirm": {
+    "header": "Confirmation",
+    "accept": "Confirm",
+    "cancel": "Cancel",
+    "delete": "Delete \"{{name}}\"?",
+    "success": "Operation successful",
+    "error": "Operation failed"
+  },
+  "footer": {
+    "admin": "Admin",
+    "rights": "All rights reserved."
   }
 }

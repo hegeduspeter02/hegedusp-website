@@ -17,3 +17,17 @@ export const authGuard: CanActivateFn = () => {
     ),
   );
 };
+
+export const guestGuard: CanActivateFn = () => {
+  const router = inject(Router);
+  return authState(inject(Auth)).pipe(
+    take(1),
+    map((user) =>
+      isAllowedUid(user?.uid)
+        ? router.createUrlTree([
+            '/admin/dashboard',
+          ])
+        : true,
+    ),
+  );
+};

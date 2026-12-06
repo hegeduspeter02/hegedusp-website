@@ -1,0 +1,59 @@
+import { signal } from '@angular/core';
+import { TestBed } from '@angular/core/testing';
+import { form } from '@angular/forms/signals';
+import { type RaceInput, raceSchema } from './race';
+
+const validRace: RaceInput = {
+  name: 'Race',
+  date: new Date(),
+  location: 'Here',
+  type: 'run',
+  resultUrl: 'https://example.com',
+};
+
+const errorsFor = (changes: Partial<RaceInput>) => {
+  const model = signal({
+    ...validRace,
+    ...changes,
+  });
+  const raceForm = TestBed.runInInjectionContext(() => form(model, raceSchema));
+  return raceForm()
+    .errorSummary()
+    .map((error) => error.message);
+};
+
+describe('raceSchema', () => {
+  it('accepts a race with a result url', () => {
+    expect(errorsFor({})).toEqual([]);
+  });
+
+  it('requires non-blank basic fields', () => {
+    expect(
+      errorsFor({
+        name: '   ',
+      }),
+    ).toEqual([
+      'admin.errors.required',
+    ]);
+  });
+
+  it('requires a result url', () => {
+    expect(
+      errorsFor({
+        resultUrl: '   ',
+      }),
+    ).toEqual([
+      'admin.errors.required',
+    ]);
+  });
+
+  it('rejects non http(s) result urls', () => {
+    expect(
+      errorsFor({
+        resultUrl: 'javascript:alert(1)',
+      }),
+    ).toEqual([
+      'admin.errors.url',
+    ]);
+  });
+});

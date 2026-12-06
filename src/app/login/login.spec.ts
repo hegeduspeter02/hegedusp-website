@@ -53,12 +53,12 @@ describe('Login', () => {
     }).compileComponents();
   });
 
-  it('navigates home after a successful sign-in', async () => {
+  it('navigates to admin/dashboard after a successful sign-in', async () => {
     signInWithGoogle.mockResolvedValue(undefined);
     const login = createLogin();
     await login.signIn();
     expect(navigate).toHaveBeenCalledWith([
-      '/',
+      'admin/dashboard',
     ]);
     expect(login.loading()).toBe(false);
   });
