@@ -1,6 +1,5 @@
 import { type ComponentFixture, TestBed } from '@angular/core/testing';
-
-import { TranslocoTestingModule } from '@jsverse/transloco';
+import { translocoTesting } from '../../testing/transloco';
 import { LanguageSwitcher } from './language-switcher';
 
 describe('LanguageSwitcher', () => {
@@ -11,17 +10,7 @@ describe('LanguageSwitcher', () => {
     await TestBed.configureTestingModule({
       imports: [
         LanguageSwitcher,
-        TranslocoTestingModule.forRoot({
-          langs: {
-            en: {},
-          },
-          translocoConfig: {
-            availableLangs: [
-              'en',
-            ],
-            defaultLang: 'en',
-          },
-        }),
+        translocoTesting(),
       ],
     }).compileComponents();
 

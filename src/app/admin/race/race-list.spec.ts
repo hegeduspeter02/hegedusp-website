@@ -1,36 +1,21 @@
 import { inject, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { TranslocoService, TranslocoTestingModule } from '@jsverse/transloco';
+import { TranslocoService } from '@jsverse/transloco';
 import { ConfirmationService } from 'primeng/api';
+import { translocoTesting } from '../../../testing/transloco';
 import { RaceService } from '../../shared/race/race.service';
-import type { RaceType } from '../../shared/race/race-type';
 import { RaceTypeService } from '../../shared/race/race-type.service';
-import { RaceTypeLabelService } from '../../shared/race/race-type-label.service';
 import { ToastService } from '../../shared/toast.service';
 import { RaceList } from './race-list';
 
 describe('RaceList', () => {
   it('updates type labels in the admin race table when language changes', async () => {
-    const type = {
-      id: 'run',
-      color: 'rose',
-    };
     await TestBed.configureTestingModule({
       imports: [
         RaceList,
-        TranslocoTestingModule.forRoot({
-          langs: {
-            en: {},
-            hu: {},
-          },
-          translocoConfig: {
-            availableLangs: [
-              'en',
-              'hu',
-            ],
-            defaultLang: 'en',
-          },
-          preloadLangs: true,
+        translocoTesting({
+          en: {},
+          hu: {},
         }),
       ],
       providers: [
@@ -55,26 +40,11 @@ describe('RaceList', () => {
         },
         {
           provide: RaceTypeService,
-          useValue: {
-            byId: signal(
-              new Map([
-                [
-                  'run',
-                  type,
-                ],
-              ]),
-            ),
-            types: signal([
-              type,
-            ]),
-          },
-        },
-        {
-          provide: RaceTypeLabelService,
           useFactory: () => {
             const transloco = inject(TranslocoService);
             return {
-              label: (_type: RaceType) =>
+              types: signal([]),
+              labelOf: () =>
                 transloco.activeLang() === 'hu' ? 'Futás' : 'Running',
             };
           },

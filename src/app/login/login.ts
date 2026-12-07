@@ -1,6 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
+import { FirebaseError } from 'firebase/app';
 import { ButtonModule } from 'primeng/button';
 import { MessageModule } from 'primeng/message';
 import { AuthService, UnauthorizedError } from '../auth/auth.service';
@@ -30,14 +31,10 @@ export class Login {
         'admin/dashboard',
       ]);
     } catch (e) {
-      const code = (
-        e as {
-          code?: string;
-        }
-      ).code;
       if (
-        code === 'auth/popup-closed-by-user' ||
-        code === 'auth/cancelled-popup-request'
+        e instanceof FirebaseError &&
+        (e.code === 'auth/popup-closed-by-user' ||
+          e.code === 'auth/cancelled-popup-request')
       ) {
         return;
       }

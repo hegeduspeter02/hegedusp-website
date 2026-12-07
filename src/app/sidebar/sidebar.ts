@@ -1,15 +1,15 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { ButtonModule } from 'primeng/button';
-import { Drawer, DrawerModule } from 'primeng/drawer';
-import { RippleModule } from 'primeng/ripple';
+import { DrawerModule } from 'primeng/drawer';
 import { Bars } from '@primeicons/angular/bars';
-import { ScrollService } from '../shared/scroll.service';
+import { RippleModule } from 'primeng/ripple';
 
 interface SidebarItem {
   labelKey: string;
   icon: string;
-  targetId?: string;
+  fragment?: string;
 }
 
 @Component({
@@ -19,35 +19,27 @@ interface SidebarItem {
     DrawerModule,
     RippleModule,
     TranslocoPipe,
+    RouterLink,
     Bars,
   ],
   templateUrl: './sidebar.html',
 })
 export class Sidebar {
-  private readonly scroll = inject(ScrollService);
   protected readonly visible = signal(false);
   protected readonly items: SidebarItem[] = [
     {
       labelKey: 'hero.title',
       icon: 'pi pi-user',
-      targetId: 'hero',
+      fragment: 'hero',
     },
     {
       labelKey: 'portfolio.title',
       icon: 'pi pi-briefcase',
-      targetId: 'chip-timing',
+      fragment: 'chip-timing',
     },
     {
       labelKey: 'contact.me',
       icon: 'pi pi-envelope',
     },
   ];
-
-  protected navigate(item: SidebarItem, event: Event, drawer: Drawer): void {
-    if (!item.targetId) {
-      return;
-    }
-    drawer.close(event);
-    this.scroll.scrollTo(item.targetId);
-  }
 }

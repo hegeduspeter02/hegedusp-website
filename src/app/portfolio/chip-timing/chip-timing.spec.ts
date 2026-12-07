@@ -1,13 +1,15 @@
 import { inject, signal, type WritableSignal } from '@angular/core';
 import { type ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import { TranslocoService, TranslocoTestingModule } from '@jsverse/transloco';
+import { TranslocoService } from '@jsverse/transloco';
 import { Tag } from 'primeng/tag';
+import { translocoTesting } from '../../../testing/transloco';
 import { RaceService } from '../../shared/race/race.service';
 import { RACE_TYPE_PALETTE, type RaceType } from '../../shared/race/race-type';
 import { RaceTypeService } from '../../shared/race/race-type.service';
-import { RaceTypeLabelService } from '../../shared/race/race-type-label.service';
 import { ChipTiming } from './chip-timing';
+
+const { rose } = RACE_TYPE_PALETTE;
 
 describe('ChipTiming', () => {
   let component: ChipTiming;
@@ -22,6 +24,10 @@ describe('ChipTiming', () => {
           {
             id: 'run',
             color: 'rose',
+            label: {
+              en: 'Running',
+              hu: 'Futás',
+            },
           },
         ],
       ]),
@@ -29,32 +35,18 @@ describe('ChipTiming', () => {
     await TestBed.configureTestingModule({
       imports: [
         ChipTiming,
-        TranslocoTestingModule.forRoot({
-          langs: {
-            en: {},
-            hu: {},
-          },
-          translocoConfig: {
-            availableLangs: [
-              'en',
-              'hu',
-            ],
-            defaultLang: 'en',
-          },
+        translocoTesting({
+          en: {},
+          hu: {},
         }),
       ],
       providers: [
         {
           provide: RaceTypeService,
-          useValue: {
-            byId: types,
-          },
-        },
-        {
-          provide: RaceTypeLabelService,
           useFactory: () => {
             const transloco = inject(TranslocoService);
             return {
+              byId: types,
               label: () =>
                 transloco.activeLang() === 'hu' ? 'Futás' : 'Running',
             };
@@ -113,8 +105,8 @@ describe('ChipTiming', () => {
     );
     expect((tagDebug.componentInstance as Tag).dt()).toEqual({
       primary: {
-        background: `color-mix(in srgb, ${RACE_TYPE_PALETTE['rose'][500]} 20%, transparent 80%)`,
-        color: RACE_TYPE_PALETTE['rose'][300],
+        background: `color-mix(in srgb, ${rose[500]} 20%, transparent 80%)`,
+        color: rose[300],
       },
     });
   });

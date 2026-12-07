@@ -1,4 +1,4 @@
-import { required, schema, validate } from '@angular/forms/signals';
+import { pattern, required, schema } from '@angular/forms/signals';
 import { requiredTrimmed } from './validation';
 
 export interface Race {
@@ -7,16 +7,10 @@ export interface Race {
   date: Date;
   location: string;
   type: string;
-  resultUrl?: string;
-  createdAt: Date | null;
-  updatedAt: Date | null;
+  resultUrl: string;
 }
 
-export type RaceInput = Required<
-  Pick<Race, 'name' | 'date' | 'location' | 'type' | 'resultUrl'>
->;
-
-const RESULT_URL_PATTERN = /^https?:\/\/\S+$/;
+export type RaceInput = Omit<Race, 'id'>;
 
 export const raceSchema = schema<RaceInput>((race) => {
   const message = 'admin.errors.required';
@@ -27,16 +21,8 @@ export const raceSchema = schema<RaceInput>((race) => {
   requiredTrimmed(race.location, message);
   requiredTrimmed(race.type, message);
   requiredTrimmed(race.resultUrl, message);
-  validate(race.resultUrl, ({ value }) => {
-    const trimmed = value().trim();
-    if (!trimmed) {
-      return null;
-    }
-    return RESULT_URL_PATTERN.test(trimmed)
-      ? null
-      : {
-          kind: 'url',
-          message: 'admin.errors.url',
-        };
+  pattern(race.resultUrl, /^https?:\/\/\S+$/, {
+    when: ({ value }) => Boolean(value().trim()),
+    message: 'admin.errors.url',
   });
 });

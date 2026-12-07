@@ -1,4 +1,5 @@
-import { provideHttpClient, withXhr } from '@angular/common/http';
+import { DATE_PIPE_DEFAULT_OPTIONS } from '@angular/common';
+import { provideHttpClient } from '@angular/common/http';
 import {
   type ApplicationConfig,
   isDevMode,
@@ -14,7 +15,12 @@ import {
 import { initializeApp, provideFirebaseApp } from '@angular/fire/app';
 import { getAuth, provideAuth } from '@angular/fire/auth';
 import { getFirestore, provideFirestore } from '@angular/fire/firestore';
-import { provideRouter } from '@angular/router';
+import { provideSignalFormsConfig } from '@angular/forms/signals';
+import {
+  provideRouter,
+  withInMemoryScrolling,
+  withRouterConfig,
+} from '@angular/router';
 import { provideTransloco } from '@jsverse/transloco';
 import { ConfirmationService, MessageService } from 'primeng/api';
 import { providePrimeNG } from 'primeng/config';
@@ -28,7 +34,15 @@ import { Language } from './utils/enums';
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
-    provideRouter(routes),
+    provideRouter(
+      routes,
+      withInMemoryScrolling({
+        anchorScrolling: 'enabled',
+      }),
+      withRouterConfig({
+        onSameUrlNavigation: 'reload',
+      }),
+    ),
     providePrimeNG({
       theme: {
         preset: MyPreset,
@@ -41,15 +55,27 @@ export const appConfig: ApplicationConfig = {
         },
       },
       ripple: true,
+      translation: {
+        dateFormat: 'yy-mm-dd',
+        firstDayOfWeek: 1,
+      },
       license: environment.primeUiLicenseKey,
     }),
-    provideHttpClient(withXhr()),
+    provideSignalFormsConfig({
+      classes: {
+        'p-invalid': ({ state }) => state().touched() && state().invalid(),
+      },
+    }),
+    {
+      provide: DATE_PIPE_DEFAULT_OPTIONS,
+      useValue: {
+        dateFormat: 'yyyy-MM-dd',
+      },
+    },
+    provideHttpClient(),
     provideTransloco({
       config: {
-        availableLangs: [
-          Language.English,
-          Language.Hungarian,
-        ],
+        availableLangs: Object.values(Language),
         defaultLang: Language.Hungarian,
         reRenderOnLangChange: true,
         prodMode: !isDevMode(),
@@ -57,17 +83,7 @@ export const appConfig: ApplicationConfig = {
       loader: TranslocoHttpLoader,
     }),
     provideAppInitializer(initTransloco),
-    provideFirebaseApp(() =>
-      initializeApp({
-        apiKey: 'AIzaSyBJv-Qu7ZPqFojHiwTVNI3ObuuH2Fn9Krc',
-        authDomain: 'hegedusp-website.firebaseapp.com',
-        projectId: 'hegedusp-website',
-        storageBucket: 'hegedusp-website.firebasestorage.app',
-        messagingSenderId: '874961804401',
-        appId: '1:874961804401:web:ce2d0008717fc76b108fd0',
-        measurementId: 'G-3QJ0447MW8',
-      }),
-    ),
+    provideFirebaseApp(() => initializeApp(environment.firebase)),
     provideAuth(() => getAuth()),
     provideAnalytics(() => getAnalytics()),
     ScreenTrackingService,

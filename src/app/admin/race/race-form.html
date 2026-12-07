@@ -3,75 +3,43 @@
   [header]="(race() ? 'admin.editRace' : 'admin.addRace') | transloco"
   [form]="form"
 >
-  <div class="flex flex-col gap-1">
-    <label for="name">{{
-      'portfolio.chipTiming.table.name' | transloco
-    }}</label>
-    <input
-      pInputText
-      fluid
-      id="name"
-      [formField]="form.name"
-      [class.p-invalid]="form.name().touched() && form.name().invalid()"
+  <p-fluid class="flex flex-col gap-4">
+    <app-field-row label="race.name" inputId="name" [field]="form.name">
+      <input pInputText id="name" [formField]="form.name">
+    </app-field-row>
+    <app-field-row label="race.date" inputId="date" [field]="form.date">
+      <p-datepicker
+        inputId="date"
+        appendTo="body"
+        panelStyleClass="app-dark"
+        [formField]="form.date"
+        [invalid]="form.date().touched() && form.date().invalid()"
+      />
+    </app-field-row>
+    <app-field-row
+      label="race.location"
+      inputId="location"
+      [field]="form.location"
     >
-    <app-field-errors [field]="form.name()" />
-  </div>
-  <div class="flex flex-col gap-1">
-    <label for="date">{{
-      'portfolio.chipTiming.table.date' | transloco
-    }}</label>
-    <p-datepicker
-      inputId="date"
-      fluid
-      appendTo="body"
-      panelStyleClass="app-dark"
-      [formField]="form.date"
-      [invalid]="form.date().touched() && form.date().invalid()"
-      dateFormat="yy-mm-dd"
-    />
-    <app-field-errors [field]="form.date()" />
-  </div>
-  <div class="flex flex-col gap-1">
-    <label for="location">{{
-      'portfolio.chipTiming.table.location' | transloco
-    }}</label>
-    <input
-      pInputText
-      fluid
-      id="location"
-      [formField]="form.location"
-      [class.p-invalid]="form.location().touched() && form.location().invalid()"
+      <input pInputText id="location" [formField]="form.location">
+    </app-field-row>
+    <app-field-row label="race.type" inputId="type" [field]="form.type">
+      <p-select
+        inputId="type"
+        appendTo="body"
+        panelStyleClass="app-dark"
+        [formField]="form.type"
+        [options]="typeOptions()"
+        optionLabel="label"
+        optionValue="id"
+      />
+    </app-field-row>
+    <app-field-row
+      label="race.resultUrl"
+      inputId="resultUrl"
+      [field]="form.resultUrl"
     >
-    <app-field-errors [field]="form.location()" />
-  </div>
-  <div class="flex flex-col gap-1">
-    <label for="type">{{
-      'portfolio.chipTiming.table.type' | transloco
-    }}</label>
-    <p-select
-      inputId="type"
-      fluid
-      appendTo="body"
-      panelStyleClass="app-dark"
-      [formField]="form.type"
-      [invalid]="form.type().touched() && form.type().invalid()"
-      [options]="typeOptions()"
-      optionLabel="label"
-      optionValue="id"
-    />
-    <app-field-errors [field]="form.type()" />
-  </div>
-  <div class="flex flex-col gap-1">
-    <label for="resultUrl">{{ 'admin.resultUrl' | transloco }}</label>
-    <input
-      pInputText
-      fluid
-      id="resultUrl"
-      [formField]="form.resultUrl"
-      [class.p-invalid]="
-        form.resultUrl().touched() && form.resultUrl().invalid()
-      "
-    >
-    <app-field-errors [field]="form.resultUrl()" />
-  </div>
+      <input pInputText id="resultUrl" [formField]="form.resultUrl">
+    </app-field-row>
+  </p-fluid>
 </app-form-dialog>

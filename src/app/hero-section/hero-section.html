@@ -42,17 +42,17 @@
         </p>
 
         <div class="flex gap-4">
-          <button
+          <a
             pButton
-            type="button"
+            routerLink="/"
+            fragment="chip-timing"
             class="p-button-accent"
             size="large"
             raised
-            (click)="scroll.scrollTo('chip-timing')"
           >
             <svg data-p-icon="briefcase" [size]="20"></svg>
             {{ 'portfolio.title' | transloco }}
-          </button>
+          </a>
           <button
             pButton
             type="button"

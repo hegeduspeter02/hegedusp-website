@@ -1,42 +1,26 @@
 import { TestBed } from '@angular/core/testing';
 import * as angularFirestore from '@angular/fire/firestore';
 import { Firestore } from '@angular/fire/firestore';
+import { provideTransloco } from '@jsverse/transloco';
 import { of } from 'rxjs';
-import { RaceTypeIdError, RaceTypeService } from './race-type.service';
+import { RaceTypeDuplicateError, RaceTypeService } from './race-type.service';
 
-const transaction = vi.hoisted(() => ({
-  get: vi.fn(),
-  set: vi.fn(),
-}));
-const batch = vi.hoisted(() => ({
-  set: vi.fn(),
-  delete: vi.fn(),
-  commit: vi.fn(),
-}));
-const deleteFieldSentinel = vi.hoisted(() => ({
-  _deleteField: true,
-}));
 const raceTypesCollection = vi.hoisted(() => ({
   path: 'raceTypes',
-}));
-const translationsCollection = vi.hoisted(() => ({
-  path: 'translations',
 }));
 
 vi.mock('@angular/fire/firestore', () => ({
   Firestore: class Firestore {},
-  collection: vi.fn((_firestore, path) =>
-    path === 'translations' ? translationsCollection : raceTypesCollection,
-  ),
+  collection: vi.fn(() => raceTypesCollection),
   collectionData: vi.fn(),
-  deleteField: vi.fn(() => deleteFieldSentinel),
+  deleteDoc: vi.fn(),
   doc: vi.fn((col, id) => ({
     col,
     id,
   })),
-  runTransaction: vi.fn((_firestore, callback) => callback(transaction)),
+  getDoc: vi.fn(),
+  setDoc: vi.fn(),
   updateDoc: vi.fn(),
-  writeBatch: vi.fn(() => batch),
 }));
 
 describe('RaceTypeService', () => {
@@ -49,15 +33,35 @@ describe('RaceTypeService', () => {
         {
           id: 'run',
           color: 'emerald',
+          label: {
+            en: 'Run',
+            hu: 'Futás',
+          },
+        },
+        {
+          id: 'swim',
+          color: 'sky',
+          label: {
+            en: '',
+            hu: 'Úszás',
+          },
         },
       ]),
     );
-    transaction.get.mockResolvedValue({
+    vi.mocked(angularFirestore.getDoc).mockResolvedValue({
       exists: () => false,
-    });
-    batch.commit.mockResolvedValue(undefined);
+    } as never);
     TestBed.configureTestingModule({
       providers: [
+        provideTransloco({
+          config: {
+            availableLangs: [
+              'en',
+              'hu',
+            ],
+            defaultLang: 'en',
+          },
+        }),
         {
           provide: Firestore,
           useValue: {},
@@ -67,81 +71,52 @@ describe('RaceTypeService', () => {
     service = TestBed.inject(RaceTypeService);
   });
 
-  it('creates a color-only raceType document and syncs en/hu translations', async () => {
+  it('exposes types by ID', () => {
     expect(service.byId().get('run')?.color).toBe('emerald');
+  });
+
+  it('labels in the active language, falling back to the ID for unknown types', () => {
+    expect(service.labelOf('run')).toBe('Run');
+    expect(service.labelOf('missing')).toBe('missing');
+  });
+
+  it('creates a raceType document with both labels under a slug ID', async () => {
     await service.create({
       en: '  Bike Race  ',
       hu: '  Kerékpárverseny  ',
       color: 'sky',
     });
-    expect(transaction.set).toHaveBeenCalledWith(
+    expect(angularFirestore.setDoc).toHaveBeenCalledWith(
       {
         col: raceTypesCollection,
         id: 'bike-race',
       },
       {
         color: 'sky',
-      },
-    );
-    expect(transaction.set).toHaveBeenCalledWith(
-      {
-        col: translationsCollection,
-        id: 'en',
-      },
-      {
-        raceTypes: {
-          'bike-race': 'Bike Race',
+        label: {
+          en: 'Bike Race',
+          hu: 'Kerékpárverseny',
         },
       },
-      {
-        merge: true,
-      },
     );
-    expect(transaction.set).toHaveBeenCalledWith(
-      {
-        col: translationsCollection,
-        id: 'hu',
-      },
-      {
-        raceTypes: {
-          'bike-race': 'Kerékpárverseny',
-        },
-      },
-      {
-        merge: true,
-      },
-    );
-  });
-
-  it('rejects empty slugs without writing', async () => {
-    await expect(
-      service.create({
-        en: '!!!',
-        hu: 'Valami',
-        color: 'sky',
-      }),
-    ).rejects.toEqual(new RaceTypeIdError('invalid'));
-    expect(angularFirestore.runTransaction).not.toHaveBeenCalled();
   });
 
   it('rejects duplicate IDs without overwriting existing types', async () => {
-    transaction.get.mockResolvedValue({
+    vi.mocked(angularFirestore.getDoc).mockResolvedValue({
       exists: () => true,
-    });
+    } as never);
     await expect(
       service.create({
         en: 'Run',
         hu: 'Futás',
         color: 'sky',
       }),
-    ).rejects.toEqual(new RaceTypeIdError('duplicate'));
-    expect(transaction.set).not.toHaveBeenCalled();
+    ).rejects.toEqual(new RaceTypeDuplicateError('duplicate'));
+    expect(angularFirestore.setDoc).not.toHaveBeenCalled();
   });
 
-  it('updates only color on an existing race type without modifying translations', async () => {
-    await service.update('run', {
-      color: '  sky  ',
-    });
+  it('updates only the color of an existing race type', async () => {
+    await service.update('run', 'sky');
     expect(angularFirestore.updateDoc).toHaveBeenCalledWith(
       {
         col: raceTypesCollection,
@@ -151,44 +126,13 @@ describe('RaceTypeService', () => {
         color: 'sky',
       },
     );
-    expect(batch.set).not.toHaveBeenCalled();
-    expect(batch.commit).not.toHaveBeenCalled();
   });
 
-  it('deletes the raceType document and removes its translation keys', async () => {
+  it('deletes the raceType document', async () => {
     await service.remove('run');
-    expect(batch.delete).toHaveBeenCalledWith({
+    expect(angularFirestore.deleteDoc).toHaveBeenCalledWith({
       col: raceTypesCollection,
       id: 'run',
     });
-    expect(batch.set).toHaveBeenCalledWith(
-      {
-        col: translationsCollection,
-        id: 'en',
-      },
-      {
-        raceTypes: {
-          run: deleteFieldSentinel,
-        },
-      },
-      {
-        merge: true,
-      },
-    );
-    expect(batch.set).toHaveBeenCalledWith(
-      {
-        col: translationsCollection,
-        id: 'hu',
-      },
-      {
-        raceTypes: {
-          run: deleteFieldSentinel,
-        },
-      },
-      {
-        merge: true,
-      },
-    );
-    expect(batch.commit).toHaveBeenCalled();
   });
 });

@@ -1,6 +1,6 @@
 <div
   id="chip-timing"
-  class="relative min-h-screen bg-[url(assets/images/chip_timing_halasztelek_2026.jpg)] bg-cover"
+  class="relative min-h-screen bg-[url(/assets/images/chip_timing_halasztelek_2026.jpg)] bg-cover"
 >
   <div class="absolute inset-0 bg-black/85"></div>
   <div
@@ -27,10 +27,9 @@
         <div class="overflow-x-auto">
           <p-selectbutton
             [options]="yearOptions()"
-            [ngModel]="selectedYear()"
-            (ngModelChange)="selectedYear.set($event)"
+            [(ngModel)]="selectedYear"
             [allowEmpty]="false"
-            [ariaLabel]="'portfolio.chipTiming.table.year' | transloco"
+            [ariaLabel]="'race.year' | transloco"
             [pt]="{
                 root: {
                   class: 'bg-black/25 border border-white/10 rounded-xl p-1 gap-1',
@@ -61,37 +60,33 @@
         >
           <ng-template #header>
             <tr>
-              <th>{{ 'portfolio.chipTiming.table.date' | transloco }}</th>
-              <th>{{ 'portfolio.chipTiming.table.name' | transloco }}</th>
-              <th>{{ 'portfolio.chipTiming.table.location' | transloco }}</th>
-              <th>{{ 'portfolio.chipTiming.table.type' | transloco }}</th>
+              <th>{{ 'race.date' | transloco }}</th>
+              <th>{{ 'race.name' | transloco }}</th>
+              <th>{{ 'race.location' | transloco }}</th>
+              <th>{{ 'race.type' | transloco }}</th>
             </tr>
           </ng-template>
           <ng-template #body let-race>
             <tr>
               <td class="whitespace-nowrap">
-                {{ race.date | date: 'yyyy-MM-dd' }}
+                {{ race.date | date }}
               </td>
               <td>
-                @if (resultLink(race); as link) {
                 <a
                   class="text-emerald-500 hover:underline font-semibold"
-                  [href]="link"
+                  [href]="resultLink(race)"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
                   {{ race.name }}
                 </a>
-                } @else {
-                <span class="font-semibold">{{ race.name }}</span>
-                }
               </td>
               <td>{{ race.location }}</td>
               <td>
                 @if (raceTypeService.byId().get(race.type); as type) {
                 <app-race-type-tag
                   [color]="type.color"
-                  [label]="typeLabels.label(type)"
+                  [label]="raceTypeService.label(type)"
                 />
                 } @else {
                 {{ race.type }}
@@ -102,7 +97,7 @@
           <ng-template #emptymessage>
             <tr>
               <td colspan="4">
-                {{ 'portfolio.chipTiming.table.empty' | transloco }}
+                {{ 'common.empty' | transloco }}
               </td>
             </tr>
           </ng-template>

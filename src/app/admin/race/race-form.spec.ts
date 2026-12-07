@@ -1,11 +1,11 @@
 import { inject, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import { TranslocoService, TranslocoTestingModule } from '@jsverse/transloco';
+import { TranslocoService } from '@jsverse/transloco';
 import { Select } from 'primeng/select';
+import { translocoTesting } from '../../../testing/transloco';
 import { RaceService } from '../../shared/race/race.service';
 import { RaceTypeService } from '../../shared/race/race-type.service';
-import { RaceTypeLabelService } from '../../shared/race/race-type-label.service';
 import { ToastService } from '../../shared/toast.service';
 import { RaceForm } from './race-form';
 
@@ -14,19 +14,9 @@ describe('RaceForm', () => {
     await TestBed.configureTestingModule({
       imports: [
         RaceForm,
-        TranslocoTestingModule.forRoot({
-          langs: {
-            en: {},
-            hu: {},
-          },
-          translocoConfig: {
-            availableLangs: [
-              'en',
-              'hu',
-            ],
-            defaultLang: 'en',
-          },
-          preloadLangs: true,
+        translocoTesting({
+          en: {},
+          hu: {},
         }),
       ],
       providers: [
@@ -40,20 +30,15 @@ describe('RaceForm', () => {
         },
         {
           provide: RaceTypeService,
-          useValue: {
-            types: signal([
-              {
-                id: 'run',
-                color: 'rose',
-              },
-            ]),
-          },
-        },
-        {
-          provide: RaceTypeLabelService,
           useFactory: () => {
             const transloco = inject(TranslocoService);
             return {
+              types: signal([
+                {
+                  id: 'run',
+                  color: 'rose',
+                },
+              ]),
               label: () =>
                 transloco.activeLang() === 'hu' ? 'Futás' : 'Running',
             };

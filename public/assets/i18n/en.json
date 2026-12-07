@@ -1,0 +1,79 @@
+{
+  "sidebar": {
+    "header": "Menu"
+  },
+  "portfolio": {
+    "chipTiming": {
+      "title": "Chip Timing",
+      "description": "I have been doing chip timing as a hobby since 2024. Since then, I have worked as a timer at numerous running events of various sizes, gaining solid hands-on experience. The table below lists the races I have timed."
+    },
+    "title": "Portfolio"
+  },
+  "race": {
+    "year": "Year",
+    "date": "Date",
+    "name": "Race",
+    "location": "Location",
+    "type": "Type",
+    "resultUrl": "Result link"
+  },
+  "common": {
+    "empty": "No results found.",
+    "cancel": "Cancel",
+    "error": "Operation failed"
+  },
+  "login": {
+    "authorizedOnly": "Only admin login is allowed!",
+    "google": "Sign in with Google",
+    "signOut": "Sign out",
+    "unauthorized": "This account does not have admin access!",
+    "error": "Sign-in failed. Please try again."
+  },
+  "hero": {
+    "welcome": "Hello!",
+    "name": "I am Péter Hegedűs,",
+    "description": "This website was created to showcase my professional experience, featuring my work, projects, and achievements in web development and chip-based timing systems.",
+    "roles": "software developer.",
+    "title": "Welcome"
+  },
+  "contact": {
+    "me": "Contact me"
+  },
+  "footer": {
+    "rights": "All rights reserved.",
+    "admin": "Admin"
+  },
+  "admin": {
+    "title": "Admin dashboard",
+    "home": "Home",
+    "raceTypes": "Race types",
+    "addType": "Add type",
+    "typeName": "Type name",
+    "color": "Color",
+    "editType": "Edit type",
+    "races": "Races",
+    "addRace": "Add race",
+    "editRace": "Edit race",
+    "edit": "Edit",
+    "delete": "Delete",
+    "save": "Save",
+    "typeNameEn": "Type name (English)",
+    "typeNameHu": "Type name (Hungarian)",
+    "saved": "Successfully saved",
+    "duplicateTypeId": "A race type with this ID already exists",
+    "typeInUse": "Cannot delete: there are races with this type",
+    "errors": {
+      "required": "This field is required",
+      "url": "Enter a valid http(s) link"
+    }
+  },
+  "personal": {
+    "website": "Personal website"
+  },
+  "confirm": {
+    "header": "Confirmation",
+    "accept": "Confirm",
+    "delete": "Delete \"{{name}}\"?",
+    "success": "Operation successful"
+  }
+}

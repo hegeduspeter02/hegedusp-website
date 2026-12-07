@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
-import { TranslocoTestingModule } from '@jsverse/transloco';
+import { translocoTesting } from '../../testing/transloco';
 import { AuthService, UnauthorizedError } from '../auth/auth.service';
 import { Login } from './login';
 
@@ -24,17 +24,7 @@ describe('Login', () => {
     await TestBed.configureTestingModule({
       imports: [
         Login,
-        TranslocoTestingModule.forRoot({
-          langs: {
-            en: {},
-          },
-          translocoConfig: {
-            availableLangs: [
-              'en',
-            ],
-            defaultLang: 'en',
-          },
-        }),
+        translocoTesting(),
       ],
       providers: [
         {

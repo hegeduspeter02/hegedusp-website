@@ -9,6 +9,7 @@ import {
 } from '@angular/core';
 import { apply, disabled, FormField, form } from '@angular/forms/signals';
 import { TranslocoPipe } from '@jsverse/transloco';
+import { FluidModule } from 'primeng/fluid';
 import { InputTextModule } from 'primeng/inputtext';
 import { SelectModule } from 'primeng/select';
 import {
@@ -18,22 +19,18 @@ import {
   raceTypeSchema,
 } from '../../shared/race/race-type';
 import {
-  RaceTypeIdError,
+  RaceTypeDuplicateError,
   RaceTypeService,
 } from '../../shared/race/race-type.service';
-import { RaceTypeLabelService } from '../../shared/race/race-type-label.service';
 import { ToastService } from '../../shared/toast.service';
 import { Language } from '../../utils/enums';
-import { FieldErrors } from '../shared/field-errors';
+import { FieldRow } from '../shared/field-row';
 import { FormDialog } from '../shared/form-dialog';
 
-function emptyRaceTypeInput(
-  type?: RaceType,
-  labels?: RaceTypeLabelService,
-): RaceTypeInput {
+function emptyRaceTypeInput(type?: RaceType): RaceTypeInput {
   return {
-    en: type && labels ? labels.labelFor(type.id, Language.English) : '',
-    hu: type && labels ? labels.labelFor(type.id, Language.Hungarian) : '',
+    en: type?.label[Language.English] ?? '',
+    hu: type?.label[Language.Hungarian] ?? '',
     color: type?.color ?? '',
   };
 }
@@ -45,14 +42,14 @@ function emptyRaceTypeInput(
     FormField,
     InputTextModule,
     SelectModule,
+    FluidModule,
     FormDialog,
-    FieldErrors,
+    FieldRow,
   ],
   templateUrl: './race-type-form.html',
 })
 export class RaceTypeForm {
   private readonly typeService = inject(RaceTypeService);
-  private readonly typeLabels = inject(RaceTypeLabelService);
   private readonly toast = inject(ToastService);
 
   readonly type = input<RaceType>();
@@ -74,30 +71,33 @@ export class RaceTypeForm {
     this.typeModel,
     (type) => {
       apply(type, raceTypeSchema);
-      disabled(type.en, () => Boolean(this.type()));
-      disabled(type.hu, () => Boolean(this.type()));
+      const when = () => Boolean(this.type());
+      disabled(type.en, {
+        when,
+      });
+      disabled(type.hu, {
+        when,
+      });
     },
     {
       submission: {
         action: async () => {
-          try {
-            const id = this.type()?.id;
-            await (id
-              ? this.typeService.update(id, {
-                  color: this.typeModel().color,
-                })
-              : this.typeService.create(this.typeModel()));
-            this.toast.success('admin.saved');
+          const id = this.type()?.id;
+          const saved = await this.toast.run(
+            () =>
+              id
+                ? this.typeService.update(id, this.typeModel().color)
+                : this.typeService.create(this.typeModel()),
+            {
+              success: 'admin.saved',
+              error: (error) =>
+                error instanceof RaceTypeDuplicateError
+                  ? 'admin.duplicateTypeId'
+                  : 'common.error',
+            },
+          );
+          if (saved) {
             this.visible.set(false);
-          } catch (error) {
-            console.error('Failed to save race type', error);
-            this.toast.error(
-              error instanceof RaceTypeIdError
-                ? error.reason === 'invalid'
-                  ? 'admin.invalidTypeId'
-                  : 'admin.duplicateTypeId'
-                : 'admin.error',
-            );
           }
         },
       },
@@ -107,7 +107,7 @@ export class RaceTypeForm {
   constructor() {
     effect(() => {
       if (this.visible()) {
-        this.form().reset(emptyRaceTypeInput(this.type(), this.typeLabels));
+        this.form().reset(emptyRaceTypeInput(this.type()));
       }
     });
   }

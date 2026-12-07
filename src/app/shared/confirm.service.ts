@@ -25,16 +25,15 @@ export class ConfirmService {
         severity: 'contrast',
       },
       rejectButtonProps: {
-        label: this.transloco.translate('confirm.cancel'),
+        label: this.transloco.translate('common.cancel'),
         severity: 'secondary',
         outlined: true,
       },
-      accept: () => {
-        Promise.resolve()
-          .then(action)
-          .then(() => this.toastService.success('confirm.success'))
-          .catch(() => this.toastService.error('confirm.error'));
-      },
+      accept: () =>
+        this.toastService.run(action, {
+          success: 'confirm.success',
+          error: 'common.error',
+        }),
     });
   }
 }

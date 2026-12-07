@@ -4,30 +4,24 @@ import { type CanActivateFn, Router } from '@angular/router';
 import { map, take } from 'rxjs';
 import { isAllowedUid } from './auth.service';
 
-export const authGuard: CanActivateFn = () => {
-  const router = inject(Router);
-  return authState(inject(Auth)).pipe(
-    take(1),
-    map((user) =>
-      isAllowedUid(user?.uid)
-        ? true
-        : router.createUrlTree([
-            '/login',
-          ]),
-    ),
-  );
+const adminOnly = (
+  isAdminRequired: boolean,
+  redirectTo: string,
+): CanActivateFn => {
+  return () => {
+    const router = inject(Router);
+    return authState(inject(Auth)).pipe(
+      take(1),
+      map((user) =>
+        isAllowedUid(user?.uid) === isAdminRequired
+          ? true
+          : router.createUrlTree([
+              redirectTo,
+            ]),
+      ),
+    );
+  };
 };
 
-export const guestGuard: CanActivateFn = () => {
-  const router = inject(Router);
-  return authState(inject(Auth)).pipe(
-    take(1),
-    map((user) =>
-      isAllowedUid(user?.uid)
-        ? router.createUrlTree([
-            '/admin/dashboard',
-          ])
-        : true,
-    ),
-  );
-};
+export const authGuard = adminOnly(true, '/login');
+export const guestGuard = adminOnly(false, '/admin/dashboard');

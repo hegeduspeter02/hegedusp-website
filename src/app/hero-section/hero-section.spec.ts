@@ -1,6 +1,7 @@
 import { type ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { TranslocoTestingModule } from '@jsverse/transloco';
+import { provideRouter } from '@angular/router';
+import { translocoTesting } from '../../testing/transloco';
 import { HeroSection } from './hero-section';
 
 describe('HeroSection', () => {
@@ -11,17 +12,10 @@ describe('HeroSection', () => {
     await TestBed.configureTestingModule({
       imports: [
         HeroSection,
-        TranslocoTestingModule.forRoot({
-          langs: {
-            en: {},
-          },
-          translocoConfig: {
-            availableLangs: [
-              'en',
-            ],
-            defaultLang: 'en',
-          },
-        }),
+        translocoTesting(),
+      ],
+      providers: [
+        provideRouter([]),
       ],
     }).compileComponents();
 

@@ -1,38 +1,30 @@
 import { inject, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import { TranslocoService, TranslocoTestingModule } from '@jsverse/transloco';
+import { TranslocoService } from '@jsverse/transloco';
 import { ConfirmationService } from 'primeng/api';
 import { Tag } from 'primeng/tag';
+import { translocoTesting } from '../../../testing/transloco';
 import { RaceService } from '../../shared/race/race.service';
 import { RACE_TYPE_PALETTE } from '../../shared/race/race-type';
 import { RaceTypeService } from '../../shared/race/race-type.service';
-import { RaceTypeLabelService } from '../../shared/race/race-type-label.service';
 import { ToastService } from '../../shared/toast.service';
 import { RaceTypeList } from './race-type-list';
+
+const { rose } = RACE_TYPE_PALETTE;
 
 describe('RaceTypeList', () => {
   it('renders the color as a PrimeNG tag and localizes labels', async () => {
     await TestBed.configureTestingModule({
       imports: [
         RaceTypeList,
-        TranslocoTestingModule.forRoot({
-          langs: {
-            en: {},
-            hu: {
-              confirm: {
-                delete: 'Delete {{name}}?',
-              },
+        translocoTesting({
+          en: {},
+          hu: {
+            confirm: {
+              delete: 'Delete {{name}}?',
             },
           },
-          translocoConfig: {
-            availableLangs: [
-              'en',
-              'hu',
-            ],
-            defaultLang: 'en',
-          },
-          preloadLangs: true,
         }),
       ],
       providers: [
@@ -49,23 +41,17 @@ describe('RaceTypeList', () => {
         },
         {
           provide: RaceTypeService,
-          useValue: {
-            types: signal([
-              {
-                id: 'run',
-                color: 'rose',
-              },
-            ]),
-          },
-        },
-        {
-          provide: RaceTypeLabelService,
           useFactory: () => {
             const transloco = inject(TranslocoService);
             return {
+              types: signal([
+                {
+                  id: 'run',
+                  color: 'rose',
+                },
+              ]),
               label: () =>
                 transloco.activeLang() === 'hu' ? 'Futás' : 'Running',
-              labelFor: () => '',
             };
           },
         },
@@ -89,8 +75,8 @@ describe('RaceTypeList', () => {
     );
     expect((tagDebug.componentInstance as Tag).dt()).toEqual({
       primary: {
-        background: `color-mix(in srgb, ${RACE_TYPE_PALETTE['rose'][500]} 20%, transparent 80%)`,
-        color: RACE_TYPE_PALETTE['rose'][300],
+        background: `color-mix(in srgb, ${rose[500]} 20%, transparent 80%)`,
+        color: rose[300],
       },
     });
 
@@ -118,18 +104,7 @@ describe('RaceTypeList', () => {
     await TestBed.configureTestingModule({
       imports: [
         RaceTypeList,
-        TranslocoTestingModule.forRoot({
-          langs: {
-            en: {},
-          },
-          translocoConfig: {
-            availableLangs: [
-              'en',
-            ],
-            defaultLang: 'en',
-          },
-          preloadLangs: true,
-        }),
+        translocoTesting(),
       ],
       providers: [
         ConfirmationService,
@@ -154,13 +129,7 @@ describe('RaceTypeList', () => {
                 color: 'rose',
               },
             ]),
-          },
-        },
-        {
-          provide: RaceTypeLabelService,
-          useValue: {
             label: () => 'Running',
-            labelFor: () => '',
           },
         },
       ],

@@ -24,14 +24,10 @@ export class AdminDashboard {
   private readonly toast = inject(ToastService);
 
   protected async signOut() {
-    try {
-      await this.authService.signOut();
+    if (await this.toast.run(() => this.authService.signOut())) {
       await this.router.navigate([
         '/',
       ]);
-    } catch (error) {
-      console.error('Sign-out failed', error);
-      this.toast.error('admin.error');
     }
   }
 }

@@ -1,5 +1,7 @@
 import { required, schema } from '@angular/forms/signals';
 import Aura from '@primeuix/themes/aura';
+import type { Language } from '../../utils/enums';
+import { requiredTrimmed } from './validation';
 
 const { borderRadius, ...shadeColors } = Aura.primitive ?? {};
 export const RACE_TYPE_PALETTE = shadeColors as Record<
@@ -10,6 +12,7 @@ export const RACE_TYPE_PALETTE = shadeColors as Record<
 export interface RaceType {
   id: string;
   color: string;
+  label: Record<Language, string>;
 }
 
 export interface RaceTypeInput {
@@ -18,16 +21,11 @@ export interface RaceTypeInput {
   color: string;
 }
 
-export type RaceTypeUpdateInput = Pick<RaceType, 'color'>;
-
 export const raceTypeSchema = schema<RaceTypeInput>((type) => {
-  required(type.en, {
-    message: 'admin.errors.required',
-  });
-  required(type.hu, {
-    message: 'admin.errors.required',
-  });
+  const message = 'admin.errors.required';
+  requiredTrimmed(type.en, message);
+  requiredTrimmed(type.hu, message);
   required(type.color, {
-    message: 'admin.errors.required',
+    message,
   });
 });

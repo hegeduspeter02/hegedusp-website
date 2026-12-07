@@ -5,10 +5,6 @@ import { of, throwError } from 'rxjs';
 import type { RaceInput } from './race';
 import { RaceService } from './race.service';
 
-const deleteFieldSentinel = vi.hoisted(() => ({
-  deleteField: true,
-}));
-
 vi.mock('@angular/fire/firestore', async () => {
   const { Timestamp } = await import('firebase/firestore');
   return {
@@ -23,7 +19,6 @@ vi.mock('@angular/fire/firestore', async () => {
     orderBy: vi.fn(),
     addDoc: vi.fn(),
     deleteDoc: vi.fn(),
-    deleteField: vi.fn(() => deleteFieldSentinel),
     doc: vi.fn(),
     updateDoc: vi.fn(),
     serverTimestamp: vi.fn(),
@@ -75,10 +70,10 @@ describe('RaceService', () => {
     });
   });
 
-  it('creates a race with trimmed fields, omitted empty links, and server timestamps', async () => {
+  it('creates a race with trimmed fields and server timestamps', async () => {
     const service = TestBed.inject(RaceService);
 
-    await expect(service.create(input)).resolves.toBe('race-1');
+    await service.create(input);
     expect(firestore.addDoc).toHaveBeenCalledWith(collectionRef, {
       name: 'Race',
       date,
@@ -90,29 +85,22 @@ describe('RaceService', () => {
     });
   });
 
-  it('deletes cleared link fields when updating a race', async () => {
+  it('updates a race with trimmed fields and a server timestamp', async () => {
     const service = TestBed.inject(RaceService);
 
-    await service.update('race-1', {
-      ...input,
-      resultUrl: '',
-    });
-    expect(firestore.doc).toHaveBeenCalledWith(expect.anything(), 'race-1');
+    await service.update('race-1', input);
+    expect(firestore.doc).toHaveBeenCalledWith(collectionRef, 'race-1');
     expect(firestore.updateDoc).toHaveBeenCalledWith(documentRef, {
       name: 'Race',
       date,
       location: 'Here',
       type: 'run',
-      resultUrl: deleteFieldSentinel,
+      resultUrl: 'https://example.com/r',
       updatedAt: timestampSentinel,
     });
   });
 
-  it('reads legacy numeric IDs, skips malformed docs, and handles missing fields', () => {
-    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
-    const timestamp = Timestamp.fromDate(date);
-    const created = new Date('2026-04-01T10:00:00Z');
-    const updated = new Date('2026-04-02T10:00:00Z');
+  it('maps Firestore timestamps to dates', () => {
     firestore.collectionData.mockReturnValue(
       of([
         {
@@ -120,45 +108,22 @@ describe('RaceService', () => {
           name: 'Race A',
           location: 'Here',
           type: 'run',
-          date: timestamp,
-          resultUrl: ' https://example.com/r ',
-          createdAt: Timestamp.fromDate(created),
-          updatedAt: Timestamp.fromDate(updated),
-        },
-        {
-          id: '2',
-          name: 'Race B',
-          location: 'There',
-          type: 'run',
-          date: timestamp,
-        },
-        {
-          id: '3',
-          name: 'Race C',
-          location: 'Elsewhere',
-          type: 'run',
-          date: timestamp,
-          createdAt: null,
-          updatedAt: null,
-        },
-        {
-          id: 'bad',
-          name: 'Broken',
+          date: Timestamp.fromDate(date),
+          resultUrl: 'https://example.com/r',
         },
       ]),
     );
-    const service = TestBed.inject(RaceService);
 
-    expect(service.races()).toHaveLength(3);
-    expect(service.races()[0].resultUrl).toBe('https://example.com/r');
-    expect(service.races()[1].resultUrl).toBeUndefined();
-    expect(service.races()[0].date).toEqual(date);
-    expect(service.races()[0].createdAt).toEqual(created);
-    expect(service.races()[0].updatedAt).toEqual(updated);
-    expect(service.races()[1].createdAt).toBeNull();
-    expect(service.races()[2].createdAt).toBeNull();
-    expect(warn).toHaveBeenCalledOnce();
-    warn.mockRestore();
+    expect(TestBed.inject(RaceService).races()).toEqual([
+      {
+        id: '1',
+        name: 'Race A',
+        location: 'Here',
+        type: 'run',
+        date,
+        resultUrl: 'https://example.com/r',
+      },
+    ]);
   });
 
   it('falls back to an empty list when the Firestore stream errors', () => {

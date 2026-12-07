@@ -1,13 +1,12 @@
 import { DatePipe } from '@angular/common';
 import { Component, inject, signal } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
-import { ButtonModule } from 'primeng/button';
 import { TableModule } from 'primeng/table';
 import { ConfirmService } from '../../shared/confirm.service';
 import type { Race } from '../../shared/race/race';
 import { RaceService } from '../../shared/race/race.service';
 import { RaceTypeService } from '../../shared/race/race-type.service';
-import { RaceTypeLabelService } from '../../shared/race/race-type-label.service';
+import { RowActions } from '../shared/row-actions';
 import { TableCard } from '../shared/table-card';
 import { RaceForm } from './race-form';
 
@@ -16,9 +15,9 @@ import { RaceForm } from './race-form';
   imports: [
     TranslocoPipe,
     DatePipe,
-    ButtonModule,
     TableModule,
     TableCard,
+    RowActions,
     RaceForm,
   ],
   templateUrl: './race-list.html',
@@ -26,8 +25,7 @@ import { RaceForm } from './race-form';
 export class RaceList {
   private readonly confirmService = inject(ConfirmService);
   protected readonly raceService = inject(RaceService);
-  protected readonly typeById = inject(RaceTypeService).byId;
-  protected readonly typeLabels = inject(RaceTypeLabelService);
+  protected readonly typeService = inject(RaceTypeService);
 
   protected readonly editing = signal<Race | undefined>(undefined);
   protected readonly formVisible = signal(false);

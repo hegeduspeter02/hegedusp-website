@@ -8,10 +8,8 @@ import { TableModule } from 'primeng/table';
 import type { Race } from '../../shared/race/race';
 import { RaceService } from '../../shared/race/race.service';
 import { RaceTypeService } from '../../shared/race/race-type.service';
-import { RaceTypeLabelService } from '../../shared/race/race-type-label.service';
 import { RaceTypeTag } from '../../shared/race/race-type-tag';
 
-const HTTP_URL_PATTERN = /^https?:\/\/\S+$/;
 const RACERESULT_LANG_PATTERN =
   /^(https?:\/\/(?:www\.)?raceresult\.hu\/)(?:hu|en)(\/)/i;
 
@@ -31,7 +29,6 @@ const RACERESULT_LANG_PATTERN =
 export class ChipTiming {
   private readonly raceService = inject(RaceService);
   protected readonly raceTypeService = inject(RaceTypeService);
-  protected readonly typeLabels = inject(RaceTypeLabelService);
   private readonly transloco = inject(TranslocoService);
 
   protected readonly years = computed(() =>
@@ -63,12 +60,10 @@ export class ChipTiming {
       .filter((race) => race.date.getFullYear() === this.selectedYear()),
   );
 
-  protected resultLink(race: Race): string | undefined {
-    const url = race.resultUrl;
-    if (!url || !HTTP_URL_PATTERN.test(url)) {
-      return undefined;
-    }
-    const lang = this.transloco.activeLang() === 'hu' ? 'hu' : 'en';
-    return url.replace(RACERESULT_LANG_PATTERN, `$1${lang}$2`);
+  protected resultLink(race: Race) {
+    return race.resultUrl.replace(
+      RACERESULT_LANG_PATTERN,
+      `$1${this.transloco.activeLang()}$2`,
+    );
   }
 }

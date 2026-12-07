@@ -1,16 +1,14 @@
 import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { TranslocoTestingModule } from '@jsverse/transloco';
+import { MessageService } from 'primeng/api';
+import { translocoTesting } from '../../../testing/transloco';
 import { RaceTypeService } from '../../shared/race/race-type.service';
-import { RaceTypeLabelService } from '../../shared/race/race-type-label.service';
-import { ToastService } from '../../shared/toast.service';
-import { Language } from '../../utils/enums';
 import { RaceTypeForm } from './race-type-form';
 
 describe('RaceTypeForm', () => {
   const create = vi.fn();
   const update = vi.fn();
-  const toastSuccess = vi.fn();
+  const toastAdd = vi.fn();
 
   beforeEach(async () => {
     vi.clearAllMocks();
@@ -19,24 +17,15 @@ describe('RaceTypeForm', () => {
     await TestBed.configureTestingModule({
       imports: [
         RaceTypeForm,
-        TranslocoTestingModule.forRoot({
-          langs: {
-            hu: {},
-          },
-          translocoConfig: {
-            availableLangs: [
-              'hu',
-            ],
-            defaultLang: 'hu',
-          },
+        translocoTesting({
+          hu: {},
         }),
       ],
       providers: [
         {
-          provide: ToastService,
+          provide: MessageService,
           useValue: {
-            success: toastSuccess,
-            error: vi.fn(),
+            add: toastAdd,
           },
         },
         {
@@ -45,17 +34,6 @@ describe('RaceTypeForm', () => {
             types: signal([]),
             create,
             update,
-          },
-        },
-        {
-          provide: RaceTypeLabelService,
-          useValue: {
-            labelFor: (id: string, lang: Language) => {
-              if (id === 'run') {
-                return lang === Language.English ? 'Running' : 'Futás';
-              }
-              return '';
-            },
           },
         },
       ],
@@ -79,6 +57,10 @@ describe('RaceTypeForm', () => {
     fixture.componentRef.setInput('type', {
       id: 'run',
       color: 'rose',
+      label: {
+        en: 'Running',
+        hu: 'Futás',
+      },
     });
     fixture.componentRef.setInput('visible', true);
     await fixture.whenStable();
@@ -93,11 +75,13 @@ describe('RaceTypeForm', () => {
 
     fixture.nativeElement.querySelector('button[type="submit"]')?.click();
     await fixture.whenStable();
-    expect(update).toHaveBeenCalledWith('run', {
-      color: 'rose',
-    });
+    expect(update).toHaveBeenCalledWith('run', 'rose');
     expect(create).not.toHaveBeenCalled();
-    expect(toastSuccess).toHaveBeenCalledWith('admin.saved');
+    expect(toastAdd).toHaveBeenCalledWith(
+      expect.objectContaining({
+        severity: 'success',
+      }),
+    );
   });
 
   it('resets touched validation errors when reopening the dialog', async () => {

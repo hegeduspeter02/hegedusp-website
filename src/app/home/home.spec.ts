@@ -1,10 +1,9 @@
 import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { TranslocoTestingModule } from '@jsverse/transloco';
+import { translocoTesting } from '../../testing/transloco';
 import { RaceService } from '../shared/race/race.service';
 import { RaceTypeService } from '../shared/race/race-type.service';
-import { RaceTypeLabelService } from '../shared/race/race-type-label.service';
 import { Home } from './home';
 
 describe('Home', () => {
@@ -12,17 +11,7 @@ describe('Home', () => {
     await TestBed.configureTestingModule({
       imports: [
         Home,
-        TranslocoTestingModule.forRoot({
-          langs: {
-            en: {},
-          },
-          translocoConfig: {
-            availableLangs: [
-              'en',
-            ],
-            defaultLang: 'en',
-          },
-        }),
+        translocoTesting(),
       ],
       providers: [
         provideRouter([]),
@@ -30,11 +19,6 @@ describe('Home', () => {
           provide: RaceTypeService,
           useValue: {
             byId: signal(new Map()),
-          },
-        },
-        {
-          provide: RaceTypeLabelService,
-          useValue: {
             label: () => '',
           },
         },

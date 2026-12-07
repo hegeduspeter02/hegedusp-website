@@ -1,0 +1,79 @@
+{
+  "sidebar": {
+    "header": "Menü"
+  },
+  "portfolio": {
+    "chipTiming": {
+      "title": "Chipes időmérés",
+      "description": "2024 óta hobbi szinten foglalkozom chipes időméréssel. Azóta számos kisebb és nagyobb futóversenyen dolgoztam időmérőként, így rengeteg gyakorlati tapasztalatot szereztem. Az alábbi táblázatban az általam mért versenyek listája található."
+    },
+    "title": "Munkáim"
+  },
+  "race": {
+    "year": "Év",
+    "date": "Dátum",
+    "name": "Verseny",
+    "location": "Helyszín",
+    "type": "Típus",
+    "resultUrl": "Eredmény link"
+  },
+  "common": {
+    "empty": "Nincs találat.",
+    "cancel": "Mégse",
+    "error": "A művelet sikertelen"
+  },
+  "login": {
+    "authorizedOnly": "Csak admin bejelentkezés engedélyezett!",
+    "google": "Bejelentkezés Google-fiókkal",
+    "signOut": "Kijelentkezés",
+    "unauthorized": "Ez a fiók nem rendelkezik adminisztrátori hozzáféréssel!",
+    "error": "A bejelentkezés sikertelen. Próbáld újra."
+  },
+  "hero": {
+    "welcome": "Szia!",
+    "name": "Hegedűs Péter vagyok,",
+    "description": "Ez a weboldal a szakmai tapasztalataim bemutatására jött létre. Az oldalon a webfejlesztéshez, valamint chipes időméréshez kapcsolódó munkáim és eredményeim találhatók.",
+    "roles": "szoftverfejlesztő.",
+    "title": "Bemutatkozás"
+  },
+  "contact": {
+    "me": "Kapcsolat"
+  },
+  "footer": {
+    "rights": "Minden jog fenntartva.",
+    "admin": "Admin"
+  },
+  "admin": {
+    "title": "Admin vezérlőpult",
+    "home": "Főoldal",
+    "raceTypes": "Verseny típusok",
+    "addType": "Típus hozzáadása",
+    "typeName": "Típus neve",
+    "color": "Szín",
+    "editType": "Típus szerkesztése",
+    "races": "Versenyek",
+    "addRace": "Verseny hozzáadása",
+    "editRace": "Verseny szerkesztése",
+    "edit": "Szerkesztés",
+    "delete": "Törlés",
+    "save": "Mentés",
+    "typeNameEn": "Típus neve (angol)",
+    "typeNameHu": "Típus neve (magyar)",
+    "saved": "Sikeres mentés",
+    "duplicateTypeId": "Már létezik ilyen azonosítójú versenytípus",
+    "typeInUse": "Nem törölhető: van ilyen típusú verseny",
+    "errors": {
+      "required": "A mező kitöltése kötelező",
+      "url": "Adj meg érvényes http(s) linket"
+    }
+  },
+  "personal": {
+    "website": "Személyes weboldal"
+  },
+  "confirm": {
+    "header": "Megerősítés",
+    "accept": "Megerősítés",
+    "delete": "Törlöd ezt: \"{{name}}\"?",
+    "success": "Sikeres művelet"
+  }
+}

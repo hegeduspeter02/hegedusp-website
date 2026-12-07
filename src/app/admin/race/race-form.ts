@@ -10,14 +10,14 @@ import {
 import { FormField, form } from '@angular/forms/signals';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { DatePickerModule } from 'primeng/datepicker';
+import { FluidModule } from 'primeng/fluid';
 import { InputTextModule } from 'primeng/inputtext';
 import { SelectModule } from 'primeng/select';
 import { type Race, type RaceInput, raceSchema } from '../../shared/race/race';
 import { RaceService } from '../../shared/race/race.service';
 import { RaceTypeService } from '../../shared/race/race-type.service';
-import { RaceTypeLabelService } from '../../shared/race/race-type-label.service';
 import { ToastService } from '../../shared/toast.service';
-import { FieldErrors } from '../shared/field-errors';
+import { FieldRow } from '../shared/field-row';
 import { FormDialog } from '../shared/form-dialog';
 
 const DEFAULT_RESULT_URL = 'https://www.raceresult.hu/hu/event/show/';
@@ -40,22 +40,23 @@ function emptyRaceInput(race?: Race): RaceInput {
     DatePickerModule,
     InputTextModule,
     SelectModule,
+    FluidModule,
     FormDialog,
-    FieldErrors,
+    FieldRow,
   ],
   templateUrl: './race-form.html',
 })
 export class RaceForm {
   private readonly raceService = inject(RaceService);
   private readonly toast = inject(ToastService);
-  private readonly types = inject(RaceTypeService).types;
-  private readonly typeLabels = inject(RaceTypeLabelService);
+  private readonly typeService = inject(RaceTypeService);
 
   protected readonly typeOptions = computed(() =>
-    this.types()
+    this.typeService
+      .types()
       .map((type) => ({
         id: type.id,
-        label: this.typeLabels.label(type),
+        label: this.typeService.label(type),
       }))
       .sort((a, b) => a.label.localeCompare(b.label)),
   );
@@ -68,16 +69,18 @@ export class RaceForm {
   protected readonly form = form(this.raceModel, raceSchema, {
     submission: {
       action: async () => {
-        try {
-          const id = this.race()?.id;
-          await (id
-            ? this.raceService.update(id, this.raceModel())
-            : this.raceService.create(this.raceModel()));
-          this.toast.success('admin.saved');
+        const id = this.race()?.id;
+        const saved = await this.toast.run(
+          () =>
+            id
+              ? this.raceService.update(id, this.raceModel())
+              : this.raceService.create(this.raceModel()),
+          {
+            success: 'admin.saved',
+          },
+        );
+        if (saved) {
           this.visible.set(false);
-        } catch (error) {
-          console.error('Failed to save race', error);
-          this.toast.error('admin.error');
         }
       },
     },

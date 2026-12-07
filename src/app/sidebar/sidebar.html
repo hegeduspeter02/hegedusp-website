@@ -8,14 +8,16 @@
       <ul class="list-none px-4 py-0 m-0">
         @for (item of items; track item.labelKey) {
         <li class="rounded-lg overflow-hidden">
-          <div
+          <a
             pRipple
+            routerLink="/"
+            [fragment]="item.fragment"
             class="flex items-center cursor-pointer p-4 gap-4 hover:bg-emerald-100"
-            (click)="navigate(item, $event, drawer)"
+            (click)="drawer.close($event)"
           >
             <i class="{{ item.icon }} text-gray-500 text-xl"></i>
             <span class="font-medium"> {{ item.labelKey | transloco }} </span>
-          </div>
+          </a>
         </li>
         }
       </ul>

@@ -1,27 +1,23 @@
 import { computed, Injectable, inject } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
 import {
   collection,
   collectionData,
-  deleteField,
+  deleteDoc,
   doc,
   Firestore,
-  runTransaction,
+  getDoc,
+  type Query,
+  setDoc,
   updateDoc,
-  writeBatch,
 } from '@angular/fire/firestore';
+import { TranslocoService } from '@jsverse/transloco';
 import { slug } from 'github-slugger';
-import { catchError, map, of } from 'rxjs';
 import { Language } from '../../utils/enums';
-import type { RaceType, RaceTypeInput, RaceTypeUpdateInput } from './race-type';
+import { collectionSignal } from '../firestore';
+import type { RaceType, RaceTypeInput } from './race-type';
 
-interface RawRaceTypeDocument {
-  id?: unknown;
-  color?: unknown;
-}
-
-export class RaceTypeIdError extends Error {
-  constructor(readonly reason: 'invalid' | 'duplicate') {
+export class RaceTypeDuplicateError extends Error {
+  constructor(readonly reason: string) {
     super(`Race type ID is ${reason}`);
   }
 }
@@ -30,36 +26,15 @@ export class RaceTypeIdError extends Error {
   providedIn: 'root',
 })
 export class RaceTypeService {
-  private readonly firestore = inject(Firestore);
-  private readonly col = collection(this.firestore, 'raceTypes');
-  private readonly translationsCol = collection(this.firestore, 'translations');
+  private readonly col = collection(inject(Firestore), 'raceTypes');
+  private readonly transloco = inject(TranslocoService);
 
-  readonly types = toSignal(
-    collectionData(this.col, {
+  readonly types = collectionSignal(
+    collectionData(this.col as Query<RaceType>, {
       idField: 'id',
-    }).pipe(
-      map((docs): RaceType[] =>
-        (docs as RawRaceTypeDocument[]).flatMap((raw) => {
-          if (typeof raw.id !== 'string' || typeof raw.color !== 'string') {
-            console.warn('Skipping malformed race type document', raw.id);
-            return [];
-          }
-          return [
-            {
-              id: raw.id,
-              color: raw.color,
-            },
-          ];
-        }),
-      ),
-      catchError((error) => {
-        console.error('Failed to load race types from Firestore', error);
-        return of([] as RaceType[]);
-      }),
-    ),
-    {
-      initialValue: [] as RaceType[],
-    },
+    }),
+    'race types',
+    (type) => type,
   );
 
   readonly byId = computed(
@@ -72,86 +47,38 @@ export class RaceTypeService {
       ),
   );
 
-  async create(input: RaceTypeInput) {
-    const en = input.en.trim();
-    const hu = input.hu.trim();
-    const color = input.color.trim();
-    const id = slug(en);
-    if (
-      !id ||
-      id === '.' ||
-      id === '..' ||
-      id.includes('/') ||
-      /^__.*__$/.test(id) ||
-      new TextEncoder().encode(id).length > 1500
-    ) {
-      throw new RaceTypeIdError('invalid');
-    }
+  label(type: RaceType) {
+    const label = type.label;
+    return label[this.transloco.activeLang() as Language];
+  }
 
+  labelOf(id: string) {
+    const type = this.byId().get(id);
+    return type ? this.label(type) : id;
+  }
+
+  async create({ en, hu, color }: RaceTypeInput) {
+    const id = slug(en.trim());
     const reference = doc(this.col, id);
-    await runTransaction(this.firestore, async (transaction) => {
-      if ((await transaction.get(reference)).exists()) {
-        throw new RaceTypeIdError('duplicate');
-      }
-      transaction.set(reference, {
-        color,
-      });
-      transaction.set(
-        doc(this.translationsCol, Language.English),
-        {
-          raceTypes: {
-            [id]: en,
-          },
-        },
-        {
-          merge: true,
-        },
-      );
-      transaction.set(
-        doc(this.translationsCol, Language.Hungarian),
-        {
-          raceTypes: {
-            [id]: hu,
-          },
-        },
-        {
-          merge: true,
-        },
-      );
+    if ((await getDoc(reference)).exists()) {
+      throw new RaceTypeDuplicateError('duplicate');
+    }
+    await setDoc(reference, {
+      color,
+      label: {
+        [Language.English]: en.trim(),
+        [Language.Hungarian]: hu.trim(),
+      },
     });
   }
 
-  update(id: string, input: RaceTypeUpdateInput) {
+  update(id: string, color: string) {
     return updateDoc(doc(this.col, id), {
-      color: input.color.trim(),
+      color,
     });
   }
 
   remove(id: string) {
-    const batch = writeBatch(this.firestore);
-    batch.delete(doc(this.col, id));
-    batch.set(
-      doc(this.translationsCol, Language.English),
-      {
-        raceTypes: {
-          [id]: deleteField(),
-        },
-      },
-      {
-        merge: true,
-      },
-    );
-    batch.set(
-      doc(this.translationsCol, Language.Hungarian),
-      {
-        raceTypes: {
-          [id]: deleteField(),
-        },
-      },
-      {
-        merge: true,
-      },
-    );
-    return batch.commit();
+    return deleteDoc(doc(this.col, id));
   }
 }

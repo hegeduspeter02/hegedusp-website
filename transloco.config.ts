@@ -6,7 +6,10 @@ const config: TranslocoGlobalConfig = {
     'en',
     'hu',
   ],
-  keysManager: {},
+  rootTranslationsPath: 'public/assets/i18n',
+  keysManager: {
+    output: 'public/assets/i18n',
+  },
 };
 
 export default config;

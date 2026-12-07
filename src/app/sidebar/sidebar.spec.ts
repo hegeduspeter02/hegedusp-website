@@ -1,6 +1,7 @@
 import { type ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { TranslocoTestingModule } from '@jsverse/transloco';
+import { provideRouter } from '@angular/router';
+import { translocoTesting } from '../../testing/transloco';
 import { Sidebar } from './sidebar';
 
 describe('Sidebar', () => {
@@ -11,17 +12,10 @@ describe('Sidebar', () => {
     await TestBed.configureTestingModule({
       imports: [
         Sidebar,
-        TranslocoTestingModule.forRoot({
-          langs: {
-            en: {},
-          },
-          translocoConfig: {
-            availableLangs: [
-              'en',
-            ],
-            defaultLang: 'en',
-          },
-        }),
+        translocoTesting(),
+      ],
+      providers: [
+        provideRouter([]),
       ],
     }).compileComponents();
 
