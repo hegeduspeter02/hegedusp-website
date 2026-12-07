@@ -28,6 +28,10 @@
     <i [class]="loading() ? 'pi pi-spinner pi-spin' : 'pi pi-google'"></i>
     {{ 'login.google' | transloco }}
   </button>
+  <a pButton routerLink="/" severity="secondary" [text]="true">
+    <i class="pi pi-arrow-left"></i>
+    {{ 'login.backHome' | transloco }}
+  </a>
   } @else {
   <i class="pi pi-spinner pi-spin text-3xl text-zinc-400"></i>
   }

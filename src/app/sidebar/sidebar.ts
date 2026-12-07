@@ -1,9 +1,9 @@
 import { Component, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
+import { Bars } from '@primeicons/angular/bars';
 import { ButtonModule } from 'primeng/button';
 import { DrawerModule } from 'primeng/drawer';
-import { Bars } from '@primeicons/angular/bars';
 import { RippleModule } from 'primeng/ripple';
 
 interface SidebarItem {

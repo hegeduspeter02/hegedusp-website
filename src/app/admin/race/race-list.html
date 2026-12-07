@@ -41,6 +41,7 @@
           {{ typeService.labelOf(race.type) }}
         </td>
         <td>
+          @if (race.resultUrl) {
           <a
             [href]="race.resultUrl"
             target="_blank"
@@ -50,9 +51,15 @@
           >
             {{ race.resultUrl }}
           </a>
+          }
         </td>
         <td class="whitespace-nowrap">
-          <app-row-actions (edit)="form(race)" (remove)="confirmDelete(race)" />
+          <app-row-actions
+            [createdAt]="race.createdAt"
+            [updatedAt]="race.updatedAt"
+            (edit)="form(race)"
+            (remove)="confirmDelete(race)"
+          />
         </td>
       </tr>
     </ng-template>

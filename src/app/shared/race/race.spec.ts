@@ -37,14 +37,12 @@ describe('raceSchema', () => {
     ]);
   });
 
-  it('requires a result url', () => {
+  it('allows an empty result url', () => {
     expect(
       errorsFor({
         resultUrl: '   ',
       }),
-    ).toEqual([
-      'admin.errors.required',
-    ]);
+    ).toEqual([]);
   });
 
   it('rejects non http(s) result urls', () => {

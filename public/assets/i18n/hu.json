@@ -25,6 +25,7 @@
   "login": {
     "authorizedOnly": "Csak admin bejelentkezés engedélyezett!",
     "google": "Bejelentkezés Google-fiókkal",
+    "backHome": "Vissza a főoldalra",
     "signOut": "Kijelentkezés",
     "unauthorized": "Ez a fiók nem rendelkezik adminisztrátori hozzáféréssel!",
     "error": "A bejelentkezés sikertelen. Próbáld újra."
@@ -45,6 +46,10 @@
   },
   "admin": {
     "title": "Admin vezérlőpult",
+    "info": "Információ",
+    "createdAt": "Létrehozva",
+    "updatedAt": "Utoljára módosítva",
+    "clear": "Törlés",
     "home": "Főoldal",
     "raceTypes": "Verseny típusok",
     "addType": "Típus hozzáadása",

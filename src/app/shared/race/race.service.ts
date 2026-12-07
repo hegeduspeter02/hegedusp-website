@@ -19,8 +19,10 @@ import {
 import { collectionSignal } from '../firestore';
 import type { Race, RaceInput } from './race';
 
-type RaceDocument = Omit<Race, 'date'> & {
+type RaceDocument = Omit<Race, 'date' | 'createdAt' | 'updatedAt'> & {
   date: Timestamp;
+  createdAt: Timestamp;
+  updatedAt: Timestamp;
 };
 
 const trimmed = (input: RaceInput) => ({
@@ -45,9 +47,11 @@ export class RaceService {
       },
     ),
     'races',
-    ({ date, ...race }): Race => ({
+    ({ date, createdAt, updatedAt, ...race }): Race => ({
       ...race,
       date: date.toDate(),
+      createdAt: createdAt.toDate(),
+      updatedAt: updatedAt.toDate(),
     }),
   );
 

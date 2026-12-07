@@ -5,10 +5,10 @@
         {{ 'admin.title' | transloco }}
       </h1>
       <div class="flex flex-wrap gap-2">
-        <button pButton type="button" severity="secondary" routerLink="/">
+        <a pButton severity="secondary" routerLink="/">
           <i class="pi pi-home"></i>
           {{ 'admin.home' | transloco }}
-        </button>
+        </a>
         <button pButton type="button" severity="secondary" (click)="signOut()">
           <i class="pi pi-sign-out"></i>
           {{ 'login.signOut' | transloco }}

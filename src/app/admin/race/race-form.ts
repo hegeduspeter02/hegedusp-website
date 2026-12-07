@@ -11,6 +11,8 @@ import { FormField, form } from '@angular/forms/signals';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { DatePickerModule } from 'primeng/datepicker';
 import { FluidModule } from 'primeng/fluid';
+import { IconFieldModule } from 'primeng/iconfield';
+import { InputIconModule } from 'primeng/inputicon';
 import { InputTextModule } from 'primeng/inputtext';
 import { SelectModule } from 'primeng/select';
 import { type Race, type RaceInput, raceSchema } from '../../shared/race/race';
@@ -39,6 +41,8 @@ function emptyRaceInput(race?: Race): RaceInput {
     FormField,
     DatePickerModule,
     InputTextModule,
+    IconFieldModule,
+    InputIconModule,
     SelectModule,
     FluidModule,
     FormDialog,

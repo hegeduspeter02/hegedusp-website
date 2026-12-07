@@ -4,7 +4,7 @@
 >
   <div class="absolute inset-0 bg-black/85"></div>
   <div
-    class="relative flex flex-col gap-8 pt-20 pb-10 px-4 sm:px-8 lg:flex-row lg:justify-evenly lg:px-10"
+    class="relative flex flex-col gap-8 pt-20 pb-10 px-4 sm:px-8 lg:flex-row lg:items-start lg:justify-evenly lg:px-10"
   >
     <div class="text-white lg:w-100 lg:shrink-0">
       <h2
@@ -72,6 +72,7 @@
                 {{ race.date | date }}
               </td>
               <td>
+                @if (race.resultUrl) {
                 <a
                   class="text-emerald-500 hover:underline font-semibold"
                   [href]="resultLink(race)"
@@ -80,6 +81,9 @@
                 >
                   {{ race.name }}
                 </a>
+                } @else {
+                <span class="font-semibold">{{ race.name }}</span>
+                }
               </td>
               <td>{{ race.location }}</td>
               <td>

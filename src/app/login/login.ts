@@ -1,5 +1,5 @@
 import { Component, inject, signal } from '@angular/core';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { FirebaseError } from 'firebase/app';
 import { ButtonModule } from 'primeng/button';
@@ -11,6 +11,7 @@ import { AuthService, UnauthorizedError } from '../auth/auth.service';
   imports: [
     TranslocoPipe,
     ButtonModule,
+    RouterLink,
     MessageModule,
   ],
   templateUrl: './login.html',

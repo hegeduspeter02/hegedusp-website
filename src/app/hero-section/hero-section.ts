@@ -1,10 +1,10 @@
 import { Component, ElementRef, effect, viewChild } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslocoPipe, translateSignal } from '@jsverse/transloco';
-import { ButtonModule } from 'primeng/button';
-import Typed from 'typed.js';
 import { Briefcase } from '@primeicons/angular/briefcase';
 import { Envelope } from '@primeicons/angular/envelope';
+import { ButtonModule } from 'primeng/button';
+import Typed from 'typed.js';
 
 @Component({
   selector: 'app-hero-section',

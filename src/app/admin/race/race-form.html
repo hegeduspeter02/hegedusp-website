@@ -39,7 +39,16 @@
       inputId="resultUrl"
       [field]="form.resultUrl"
     >
-      <input pInputText id="resultUrl" [formField]="form.resultUrl">
+      <p-iconfield>
+        <input pInputText id="resultUrl" [formField]="form.resultUrl">
+        @if (form.resultUrl().value()) {
+        <p-inputicon
+          class="pi pi-times cursor-pointer"
+          [attr.aria-label]="'admin.clear' | transloco"
+          (click)="form.resultUrl().value.set('')"
+        />
+        }
+      </p-iconfield>
     </app-field-row>
   </p-fluid>
 </app-form-dialog>

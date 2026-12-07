@@ -8,9 +8,11 @@ export interface Race {
   location: string;
   type: string;
   resultUrl: string;
+  createdAt: Date;
+  updatedAt: Date;
 }
 
-export type RaceInput = Omit<Race, 'id'>;
+export type RaceInput = Omit<Race, 'id' | 'createdAt' | 'updatedAt'>;
 
 export const raceSchema = schema<RaceInput>((race) => {
   const message = 'admin.errors.required';
@@ -20,7 +22,6 @@ export const raceSchema = schema<RaceInput>((race) => {
   });
   requiredTrimmed(race.location, message);
   requiredTrimmed(race.type, message);
-  requiredTrimmed(race.resultUrl, message);
   pattern(race.resultUrl, /^https?:\/\/\S+$/, {
     when: ({ value }) => Boolean(value().trim()),
     message: 'admin.errors.url',

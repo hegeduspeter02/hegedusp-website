@@ -25,6 +25,7 @@
   "login": {
     "authorizedOnly": "Only admin login is allowed!",
     "google": "Sign in with Google",
+    "backHome": "Back to the homepage",
     "signOut": "Sign out",
     "unauthorized": "This account does not have admin access!",
     "error": "Sign-in failed. Please try again."
@@ -45,6 +46,10 @@
   },
   "admin": {
     "title": "Admin dashboard",
+    "info": "Info",
+    "createdAt": "Created",
+    "updatedAt": "Last updated",
+    "clear": "Clear",
     "home": "Home",
     "raceTypes": "Race types",
     "addType": "Add type",
