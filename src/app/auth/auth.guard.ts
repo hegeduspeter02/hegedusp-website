@@ -4,8 +4,8 @@ import { type CanActivateFn, Router } from '@angular/router';
 import { map, take } from 'rxjs';
 import { isAllowedUid } from './auth.service';
 
-const adminOnly = (
-  isAdminRequired: boolean,
+const createAccessGuard = (
+  requiresAdminAccess: boolean,
   redirectTo: string,
 ): CanActivateFn => {
   return () => {
@@ -13,7 +13,7 @@ const adminOnly = (
     return authState(inject(Auth)).pipe(
       take(1),
       map((user) =>
-        isAllowedUid(user?.uid) === isAdminRequired
+        isAllowedUid(user?.uid) === requiresAdminAccess
           ? true
           : router.createUrlTree([
               redirectTo,
@@ -23,5 +23,5 @@ const adminOnly = (
   };
 };
 
-export const authGuard = adminOnly(true, '/login');
-export const guestGuard = adminOnly(false, '/admin/dashboard');
+export const authGuard = createAccessGuard(true, '/login');
+export const guestGuard = createAccessGuard(false, '/admin/dashboard');

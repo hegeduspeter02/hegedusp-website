@@ -66,17 +66,16 @@ describe('RaceForm', () => {
 
     expect(select.options()).toEqual([
       {
-        id: 'run',
+        value: 'run',
         label: 'Running',
       },
     ]);
-    expect(select.optionValue()).toBe('id');
     expect(select.modelValue()).toBe('run');
     TestBed.inject(TranslocoService).setActiveLang('hu');
     await fixture.whenStable();
     expect(select.options()).toEqual([
       {
-        id: 'run',
+        value: 'run',
         label: 'Futás',
       },
     ]);

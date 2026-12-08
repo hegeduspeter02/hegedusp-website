@@ -66,4 +66,8 @@ export class ChipTiming {
       `$1${this.transloco.activeLang()}$2`,
     );
   }
+
+  protected mapsLink(race: Race) {
+    return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(race.location)}`;
+  }
 }

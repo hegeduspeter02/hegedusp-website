@@ -122,6 +122,8 @@ describe('RaceService', () => {
         type: 'run',
         date,
         resultUrl: 'https://example.com/r',
+        createdAt: expect.any(Date),
+        updatedAt: expect.any(Date),
       },
     ]);
   });

@@ -12,7 +12,7 @@ import {
   type Query,
   query,
   serverTimestamp,
-  type Timestamp,
+  Timestamp,
   updateDoc,
   where,
 } from '@angular/fire/firestore';
@@ -21,9 +21,11 @@ import type { Race, RaceInput } from './race';
 
 type RaceDocument = Omit<Race, 'date' | 'createdAt' | 'updatedAt'> & {
   date: Timestamp;
-  createdAt: Timestamp;
-  updatedAt: Timestamp;
+  createdAt: Timestamp | null;
+  updatedAt: Timestamp | null;
 };
+
+const now = () => Timestamp.now();
 
 const trimmed = (input: RaceInput) => ({
   name: input.name.trim(),
@@ -50,8 +52,8 @@ export class RaceService {
     ({ date, createdAt, updatedAt, ...race }): Race => ({
       ...race,
       date: date.toDate(),
-      createdAt: createdAt.toDate(),
-      updatedAt: updatedAt.toDate(),
+      createdAt: (createdAt ?? now()).toDate(),
+      updatedAt: (updatedAt ?? now()).toDate(),
     }),
   );
 

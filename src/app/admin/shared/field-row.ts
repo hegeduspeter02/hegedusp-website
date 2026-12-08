@@ -10,7 +10,7 @@ import { FieldErrors } from './field-errors';
     FieldErrors,
   ],
   template: `
-    <div class="flex flex-col gap-2">
+    <div class="flex flex-col gap-1">
       <label [for]="inputId()">{{ label() | transloco }}</label>
       <ng-content />
       <app-field-errors [field]="field()()" />

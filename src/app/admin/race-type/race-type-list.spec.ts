@@ -48,6 +48,10 @@ describe('RaceTypeList', () => {
                 {
                   id: 'run',
                   color: 'rose',
+                  label: {
+                    hu: 'Futás',
+                    en: 'Running',
+                  },
                 },
               ]),
               label: () =>
@@ -85,6 +89,7 @@ describe('RaceTypeList', () => {
     const row: HTMLTableRowElement | null =
       fixture.nativeElement.querySelector('tbody tr');
     expect(row?.cells[0].textContent?.trim()).toBe('Futás');
+    expect(row?.cells[1].textContent?.trim()).toBe('Running');
     const confirmation = vi.spyOn(
       TestBed.inject(ConfirmationService),
       'confirm',
@@ -127,6 +132,10 @@ describe('RaceTypeList', () => {
               {
                 id: 'run',
                 color: 'rose',
+                label: {
+                  hu: 'Futás',
+                  en: 'Running',
+                },
               },
             ]),
             label: () => 'Running',

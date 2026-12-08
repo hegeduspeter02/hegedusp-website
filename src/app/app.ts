@@ -16,7 +16,6 @@ import { LanguageSwitcher } from './language-switcher/language-switcher';
     ToastModule,
   ],
   templateUrl: './app.html',
-  styleUrl: './app.css',
 })
 export class App {
   private readonly title = inject(Title);

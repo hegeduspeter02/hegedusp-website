@@ -59,7 +59,7 @@ export class RaceForm {
     this.typeService
       .types()
       .map((type) => ({
-        id: type.id,
+        value: type.id,
         label: this.typeService.label(type),
       }))
       .sort((a, b) => a.label.localeCompare(b.label)),

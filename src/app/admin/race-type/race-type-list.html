@@ -11,25 +11,27 @@
   >
     <ng-template #header>
       <tr>
-        <th>{{ 'admin.typeName' | transloco }}</th>
+        <th>{{ 'admin.typeNameHu' | transloco }}</th>
+        <th>{{ 'admin.typeNameEn' | transloco }}</th>
         <th>{{ 'admin.color' | transloco }}</th>
         <th></th>
       </tr>
     </ng-template>
     <ng-template #body let-type>
       <tr>
-        <td>{{ typeService.label(type) }}</td>
+        <td>{{ type.label.hu }}</td>
+        <td>{{ type.label.en }}</td>
         <td>
           <app-race-type-tag [color]="type.color" [label]="type.color" />
         </td>
-        <td class="whitespace-nowrap">
+        <td>
           <app-row-actions (edit)="form(type)" (remove)="confirmDelete(type)" />
         </td>
       </tr>
     </ng-template>
     <ng-template #emptymessage>
       <tr>
-        <td colspan="3">
+        <td colspan="4">
           {{ 'common.empty' | transloco }}
         </td>
       </tr>

@@ -1,6 +1,24 @@
 @import 'tailwindcss';
 @import 'primeicons/primeicons.css';
 
+@font-face {
+  font-family: 'Inter';
+  src: url('/assets/fonts/Inter/Inter.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('/assets/fonts/JetBrainsMono/JetBrainsMono-Regular.woff2')
+    format('woff2');
+}
+
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+}
+
 html {
   scroll-behavior: smooth;
 }
