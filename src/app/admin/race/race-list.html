@@ -27,7 +27,7 @@
           {{ 'race.location' | transloco }}
           <p-sorticon field="location" />
         </th>
-        <th>{{ 'race.type' | transloco }}</th>
+        <th>{{ 'race.types' | transloco }}</th>
         <th>{{ 'race.resultUrl' | transloco }}</th>
         <th></th>
       </tr>
@@ -38,7 +38,9 @@
         <td>{{ race.name }}</td>
         <td>{{ race.location }}</td>
         <td>
-          {{ typeService.labelOf(race.type) }}
+          @for (type of race.types; track type) {
+          {{ typeService.labelOf(type) }}{{ $last ? '' : ', ' }}
+          }
         </td>
         <td>
           @if (race.resultUrl) {

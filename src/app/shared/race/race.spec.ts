@@ -7,7 +7,9 @@ const validRace: RaceInput = {
   name: 'Race',
   date: new Date(),
   location: 'Here',
-  type: 'run',
+  types: [
+    'run',
+  ],
   resultUrl: 'https://example.com',
 };
 
@@ -31,6 +33,25 @@ describe('raceSchema', () => {
     expect(
       errorsFor({
         name: '   ',
+      }),
+    ).toEqual([
+      'admin.errors.required',
+    ]);
+  });
+
+  it.each([
+    [
+      [],
+    ],
+    [
+      [
+        '  ',
+      ],
+    ],
+  ])('requires at least one type (%j)', (types) => {
+    expect(
+      errorsFor({
+        types,
       }),
     ).toEqual([
       'admin.errors.required',

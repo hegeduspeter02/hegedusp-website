@@ -68,7 +68,7 @@
               <th>{{ 'race.date' | transloco }}</th>
               <th>{{ 'race.name' | transloco }}</th>
               <th>{{ 'race.location' | transloco }}</th>
-              <th>{{ 'race.type' | transloco }}</th>
+              <th>{{ 'race.types' | transloco }}</th>
             </tr>
           </ng-template>
           <ng-template #body let-race>
@@ -101,14 +101,17 @@
                 </a>
               </td>
               <td>
-                @if (raceTypeService.byId().get(race.type); as type) {
-                <app-race-type-tag
-                  [color]="type.color"
-                  [label]="raceTypeService.label(type)"
-                />
-                } @else {
-                {{ race.type }}
-                }
+                <div class="flex flex-wrap gap-1">
+                  @for (id of race.types; track id) { @if
+                  (raceTypeService.byId().get(id); as type) {
+                  <app-race-type-tag
+                    [color]="type.color"
+                    [label]="raceTypeService.label(type)"
+                  />
+                  } @else {
+                  {{ id }}
+                  } }
+                </div>
               </td>
             </tr>
           </ng-template>

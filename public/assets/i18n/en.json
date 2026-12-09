@@ -14,7 +14,7 @@
     "date": "Date",
     "name": "Race",
     "location": "Location",
-    "type": "Type",
+    "types": "Type",
     "resultUrl": "Result link"
   },
   "common": {

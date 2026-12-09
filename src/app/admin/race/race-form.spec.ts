@@ -55,7 +55,9 @@ describe('RaceForm', () => {
       name: 'Race',
       date: new Date(2026, 0, 1),
       location: 'Here',
-      type: 'run',
+      types: [
+        'run',
+      ],
       resultUrl: 'https://www.raceresult.hu/hu/event/show/1',
     });
     fixture.componentRef.setInput('visible', true);
@@ -70,7 +72,9 @@ describe('RaceForm', () => {
         label: 'Running',
       },
     ]);
-    expect(select.modelValue()).toBe('run');
+    expect(select.modelValue()).toEqual([
+      'run',
+    ]);
     TestBed.inject(TranslocoService).setActiveLang('hu');
     await fixture.whenStable();
     expect(select.options()).toEqual([
@@ -79,7 +83,9 @@ describe('RaceForm', () => {
         label: 'Futás',
       },
     ]);
-    expect(select.modelValue()).toBe('run');
+    expect(select.modelValue()).toEqual([
+      'run',
+    ]);
   });
 
   it('resets touched validation errors when reopening the dialog', async () => {

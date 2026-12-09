@@ -39,7 +39,9 @@ describe('RaceService', () => {
     name: '  Race  ',
     date,
     location: '  Here  ',
-    type: 'run',
+    types: [
+      'run',
+    ],
     resultUrl: 'https://example.com/r',
   };
   const collectionRef = {
@@ -78,7 +80,9 @@ describe('RaceService', () => {
       name: 'Race',
       date,
       location: 'Here',
-      type: 'run',
+      types: [
+        'run',
+      ],
       resultUrl: 'https://example.com/r',
       createdAt: timestampSentinel,
       updatedAt: timestampSentinel,
@@ -94,7 +98,9 @@ describe('RaceService', () => {
       name: 'Race',
       date,
       location: 'Here',
-      type: 'run',
+      types: [
+        'run',
+      ],
       resultUrl: 'https://example.com/r',
       updatedAt: timestampSentinel,
     });
@@ -107,7 +113,9 @@ describe('RaceService', () => {
           id: '1',
           name: 'Race A',
           location: 'Here',
-          type: 'run',
+          types: [
+            'run',
+          ],
           date: Timestamp.fromDate(date),
           resultUrl: 'https://example.com/r',
         },
@@ -119,7 +127,9 @@ describe('RaceService', () => {
         id: '1',
         name: 'Race A',
         location: 'Here',
-        type: 'run',
+        types: [
+          'run',
+        ],
         date,
         resultUrl: 'https://example.com/r',
         createdAt: expect.any(Date),
@@ -163,7 +173,11 @@ describe('RaceService', () => {
     await expect(
       TestBed.inject(RaceService).hasRacesOfType('run'),
     ).resolves.toBe(expected);
-    expect(angularFirestore.where).toHaveBeenCalledWith('type', '==', 'run');
+    expect(angularFirestore.where).toHaveBeenCalledWith(
+      'types',
+      'array-contains',
+      'run',
+    );
     expect(angularFirestore.getDocs).toHaveBeenCalledWith(queryRef);
   });
 });

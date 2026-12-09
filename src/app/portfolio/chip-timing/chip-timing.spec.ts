@@ -61,7 +61,9 @@ describe('ChipTiming', () => {
                 name: 'B',
                 date: new Date(2025, 4, 1),
                 location: 'Y',
-                type: 'run',
+                types: [
+                  'run',
+                ],
                 resultUrl: 'https://www.raceresult.hu/hu/event/show/2',
               },
               {
@@ -69,7 +71,9 @@ describe('ChipTiming', () => {
                 name: 'A',
                 date: new Date(2026, 4, 1),
                 location: 'X',
-                type: 'run',
+                types: [
+                  'run',
+                ],
                 resultUrl: 'https://www.raceresult.hu/hu/event/show/1',
               },
             ]),

@@ -29,7 +29,7 @@ function emptyRaceInput(race?: Race): RaceInput {
     name: race?.name ?? '',
     date: race?.date ?? new Date(),
     location: race?.location ?? '',
-    type: race?.type ?? '',
+    types: race?.types ?? [],
     resultUrl: race?.resultUrl ?? DEFAULT_RESULT_URL,
   };
 }

@@ -14,7 +14,7 @@
     "date": "Dátum",
     "name": "Verseny",
     "location": "Helyszín",
-    "type": "Típus",
+    "types": "Típus",
     "resultUrl": "Eredmény link"
   },
   "common": {

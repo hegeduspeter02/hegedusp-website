@@ -31,7 +31,7 @@ const trimmed = (input: RaceInput) => ({
   name: input.name.trim(),
   date: input.date,
   location: input.location.trim(),
-  type: input.type.trim(),
+  types: input.types,
   resultUrl: input.resultUrl.trim(),
 });
 
@@ -74,7 +74,7 @@ export class RaceService {
 
   async hasRacesOfType(typeId: string) {
     const snapshot = await getDocs(
-      query(this.col, where('type', '==', typeId), limit(1)),
+      query(this.col, where('types', 'array-contains', typeId), limit(1)),
     );
     return !snapshot.empty;
   }

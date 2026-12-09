@@ -23,12 +23,14 @@
     >
       <input pInputText id="location" [formField]="form.location">
     </app-field-row>
-    <app-field-row label="race.type" inputId="type" [field]="form.type">
+    <app-field-row label="race.types" inputId="types" [field]="form.types">
       <p-select
-        inputId="type"
+        inputId="types"
         appendTo="body"
         panelStyleClass="app-dark"
-        [formField]="form.type"
+        [multiple]="true"
+        [showClear]="true"
+        [formField]="form.types"
         [options]="typeOptions()"
       />
     </app-field-row>
