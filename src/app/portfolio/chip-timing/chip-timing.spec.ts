@@ -59,7 +59,8 @@ describe('ChipTiming', () => {
               {
                 id: '2',
                 name: 'B',
-                date: new Date(2025, 4, 1),
+                startDate: new Date(2025, 4, 1),
+                endDate: new Date(2025, 4, 2),
                 location: 'Y',
                 types: [
                   'run',
@@ -69,7 +70,8 @@ describe('ChipTiming', () => {
               {
                 id: '1',
                 name: 'A',
-                date: new Date(2026, 4, 1),
+                startDate: new Date(2026, 4, 1),
+                endDate: new Date(2026, 4, 2),
                 location: 'X',
                 types: [
                   'run',

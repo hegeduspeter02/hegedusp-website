@@ -19,8 +19,12 @@ import {
 import { collectionSignal } from '../firestore';
 import type { Race, RaceInput } from './race';
 
-type RaceDocument = Omit<Race, 'date' | 'createdAt' | 'updatedAt'> & {
-  date: Timestamp;
+type RaceDocument = Omit<
+  Race,
+  'startDate' | 'endDate' | 'createdAt' | 'updatedAt'
+> & {
+  startDate: Timestamp;
+  endDate: Timestamp;
   createdAt: Timestamp | null;
   updatedAt: Timestamp | null;
 };
@@ -29,7 +33,8 @@ const now = () => Timestamp.now();
 
 const trimmed = (input: RaceInput) => ({
   name: input.name.trim(),
-  date: input.date,
+  startDate: input.startDate,
+  endDate: input.endDate,
   location: input.location.trim(),
   types: input.types,
   resultUrl: input.resultUrl.trim(),
@@ -43,15 +48,16 @@ export class RaceService {
 
   readonly races = collectionSignal(
     collectionData(
-      query(this.col, orderBy('date', 'desc')) as Query<RaceDocument>,
+      query(this.col, orderBy('startDate', 'desc')) as Query<RaceDocument>,
       {
         idField: 'id',
       },
     ),
     'races',
-    ({ date, createdAt, updatedAt, ...race }): Race => ({
+    ({ startDate, endDate, createdAt, updatedAt, ...race }): Race => ({
       ...race,
-      date: date.toDate(),
+      startDate: startDate.toDate(),
+      endDate: endDate.toDate(),
       createdAt: (createdAt ?? now()).toDate(),
       updatedAt: (updatedAt ?? now()).toDate(),
     }),

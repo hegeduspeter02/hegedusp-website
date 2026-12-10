@@ -74,7 +74,7 @@
           <ng-template #body let-race>
             <tr>
               <td class="whitespace-nowrap">
-                {{ race.date | date }}
+                {{ race.startDate | dateRange: race.endDate }}
               </td>
               <td>
                 @if (race.resultUrl) {

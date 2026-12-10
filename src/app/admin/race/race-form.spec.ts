@@ -53,7 +53,8 @@ describe('RaceForm', () => {
     fixture.componentRef.setInput('race', {
       id: 'race',
       name: 'Race',
-      date: new Date(2026, 0, 1),
+      startDate: new Date(2026, 0, 1),
+      endDate: new Date(2026, 0, 2),
       location: 'Here',
       types: [
         'run',

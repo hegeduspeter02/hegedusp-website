@@ -31,7 +31,8 @@ describe('RaceList', () => {
               {
                 id: '1',
                 name: 'Race',
-                date: new Date(),
+                startDate: new Date(),
+                endDate: new Date(),
                 location: 'Here',
                 types: [
                   'run',

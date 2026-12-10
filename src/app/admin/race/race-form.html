@@ -7,13 +7,15 @@
     <app-field-row label="race.name" inputId="name" [field]="form.name">
       <input pInputText id="name" [formField]="form.name">
     </app-field-row>
-    <app-field-row label="race.date" inputId="date" [field]="form.date">
+    <app-field-row label="race.date" inputId="date" [field]="form.endDate">
       <p-datepicker
         inputId="date"
         appendTo="body"
         panelStyleClass="app-dark"
-        [formField]="form.date"
-        [invalid]="form.date().touched() && form.date().invalid()"
+        selectionMode="range"
+        [readonlyInput]="true"
+        [ngModel]="dateRange()"
+        (ngModelChange)="onDateRange($event)"
       />
     </app-field-row>
     <app-field-row

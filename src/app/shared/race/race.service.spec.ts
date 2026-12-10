@@ -34,10 +34,12 @@ describe('RaceService', () => {
     updateDoc: vi.mocked(angularFirestore.updateDoc),
     serverTimestamp: vi.mocked(angularFirestore.serverTimestamp),
   };
-  const date = new Date('2026-05-01T12:00:00Z');
+  const startDate = new Date('2026-05-01T12:00:00Z');
+  const endDate = new Date('2026-05-03T12:00:00Z');
   const input: RaceInput = {
     name: '  Race  ',
-    date,
+    startDate,
+    endDate,
     location: '  Here  ',
     types: [
       'run',
@@ -78,7 +80,8 @@ describe('RaceService', () => {
     await service.create(input);
     expect(firestore.addDoc).toHaveBeenCalledWith(collectionRef, {
       name: 'Race',
-      date,
+      startDate,
+      endDate,
       location: 'Here',
       types: [
         'run',
@@ -96,7 +99,8 @@ describe('RaceService', () => {
     expect(firestore.doc).toHaveBeenCalledWith(collectionRef, 'race-1');
     expect(firestore.updateDoc).toHaveBeenCalledWith(documentRef, {
       name: 'Race',
-      date,
+      startDate,
+      endDate,
       location: 'Here',
       types: [
         'run',
@@ -116,7 +120,8 @@ describe('RaceService', () => {
           types: [
             'run',
           ],
-          date: Timestamp.fromDate(date),
+          startDate: Timestamp.fromDate(startDate),
+          endDate: Timestamp.fromDate(endDate),
           resultUrl: 'https://example.com/r',
         },
       ]),
@@ -130,7 +135,8 @@ describe('RaceService', () => {
         types: [
           'run',
         ],
-        date,
+        startDate,
+        endDate,
         resultUrl: 'https://example.com/r',
         createdAt: expect.any(Date),
         updatedAt: expect.any(Date),

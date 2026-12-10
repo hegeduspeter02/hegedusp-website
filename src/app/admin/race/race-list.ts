@@ -1,8 +1,8 @@
-import { DatePipe } from '@angular/common';
 import { Component, inject, signal } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { TableModule } from 'primeng/table';
 import { ConfirmService } from '../../shared/confirm.service';
+import { DateRangePipe } from '../../shared/race/date-range';
 import type { Race } from '../../shared/race/race';
 import { RaceService } from '../../shared/race/race.service';
 import { RaceTypeService } from '../../shared/race/race-type.service';
@@ -14,7 +14,7 @@ import { RaceForm } from './race-form';
   selector: 'app-race-list',
   imports: [
     TranslocoPipe,
-    DatePipe,
+    DateRangePipe,
     TableModule,
     TableCard,
     RowActions,

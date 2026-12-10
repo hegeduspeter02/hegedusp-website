@@ -4,7 +4,8 @@ import { requiredTrimmed } from './validation';
 export interface Race {
   id: string;
   name: string;
-  date: Date;
+  startDate: Date;
+  endDate: Date;
   location: string;
   types: string[];
   resultUrl: string;
@@ -17,7 +18,10 @@ export type RaceInput = Omit<Race, 'id' | 'createdAt' | 'updatedAt'>;
 export const raceSchema = schema<RaceInput>((race) => {
   const message = 'admin.errors.required';
   requiredTrimmed(race.name, message);
-  required(race.date, {
+  required(race.startDate, {
+    message,
+  });
+  required(race.endDate, {
     message,
   });
   requiredTrimmed(race.location, message);

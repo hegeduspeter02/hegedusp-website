@@ -1,10 +1,10 @@
-import { DatePipe } from '@angular/common';
 import { Component, computed, inject, linkedSignal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { CardModule } from 'primeng/card';
 import { SelectButtonModule } from 'primeng/selectbutton';
 import { TableModule } from 'primeng/table';
+import { DateRangePipe } from '../../shared/race/date-range';
 import type { Race } from '../../shared/race/race';
 import { RaceService } from '../../shared/race/race.service';
 import { RaceTypeService } from '../../shared/race/race-type.service';
@@ -17,7 +17,7 @@ const RACERESULT_LANG_PATTERN =
   selector: 'app-chip-timing',
   imports: [
     TranslocoPipe,
-    DatePipe,
+    DateRangePipe,
     FormsModule,
     CardModule,
     SelectButtonModule,
@@ -34,7 +34,7 @@ export class ChipTiming {
   protected readonly years = computed(() =>
     [
       ...new Set(
-        this.raceService.races().map((race) => race.date.getFullYear()),
+        this.raceService.races().map((race) => race.startDate.getFullYear()),
       ),
     ].sort((a, b) => b - a),
   );
@@ -57,7 +57,7 @@ export class ChipTiming {
   protected readonly filteredRaces = computed(() =>
     this.raceService
       .races()
-      .filter((race) => race.date.getFullYear() === this.selectedYear()),
+      .filter((race) => race.startDate.getFullYear() === this.selectedYear()),
   );
 
   protected resultLink(race: Race) {

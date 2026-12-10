@@ -5,7 +5,8 @@ import { type RaceInput, raceSchema } from './race';
 
 const validRace: RaceInput = {
   name: 'Race',
-  date: new Date(),
+  startDate: new Date(),
+  endDate: new Date(),
   location: 'Here',
   types: [
     'run',
@@ -56,6 +57,27 @@ describe('raceSchema', () => {
     ).toEqual([
       'admin.errors.required',
     ]);
+  });
+
+  it('rejects an end date before the start date', () => {
+    expect(
+      errorsFor({
+        startDate: new Date(2026, 4, 10),
+        endDate: new Date(2026, 4, 9),
+      }),
+    ).toEqual([
+      'admin.errors.dateRange',
+    ]);
+  });
+
+  it('allows a single-day race', () => {
+    const day = new Date(2026, 4, 10);
+    expect(
+      errorsFor({
+        startDate: day,
+        endDate: day,
+      }),
+    ).toEqual([]);
   });
 
   it('allows an empty result url', () => {

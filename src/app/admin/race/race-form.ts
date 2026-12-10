@@ -7,6 +7,7 @@ import {
   model,
   signal,
 } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 import { FormField, form } from '@angular/forms/signals';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { DatePickerModule } from 'primeng/datepicker';
@@ -27,7 +28,8 @@ const DEFAULT_RESULT_URL = 'https://www.raceresult.hu/hu/event/show/';
 function emptyRaceInput(race?: Race): RaceInput {
   return {
     name: race?.name ?? '',
-    date: race?.date ?? new Date(),
+    startDate: race?.startDate ?? new Date(),
+    endDate: race?.endDate ?? new Date(),
     location: race?.location ?? '',
     types: race?.types ?? [],
     resultUrl: race?.resultUrl ?? DEFAULT_RESULT_URL,
@@ -39,6 +41,7 @@ function emptyRaceInput(race?: Race): RaceInput {
   imports: [
     TranslocoPipe,
     FormField,
+    FormsModule,
     DatePickerModule,
     InputTextModule,
     IconFieldModule,
@@ -69,6 +72,19 @@ export class RaceForm {
   readonly visible = model(false);
 
   private readonly raceModel = signal<RaceInput>(emptyRaceInput());
+  protected readonly dateRange = signal<(Date | null)[]>([]);
+
+  protected onDateRange(
+    range: [
+      Date,
+      Date | null,
+    ],
+  ) {
+    this.dateRange.set(range);
+    const [start, end] = range;
+    this.form.startDate().value.set(start);
+    this.form.endDate().value.set(end ?? start);
+  }
 
   protected readonly form = form(this.raceModel, raceSchema, {
     submission: {
@@ -93,7 +109,12 @@ export class RaceForm {
   constructor() {
     effect(() => {
       if (this.visible()) {
-        this.form().reset(emptyRaceInput(this.race()));
+        const input = emptyRaceInput(this.race());
+        this.form().reset(input);
+        this.dateRange.set([
+          input.startDate,
+          input.endDate,
+        ]);
       }
     });
   }
