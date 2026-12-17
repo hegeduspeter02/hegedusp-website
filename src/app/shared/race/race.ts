@@ -4,8 +4,8 @@ import { requiredTrimmed } from './validation';
 export interface Race {
   id: string;
   name: string;
-  startDate: Date;
-  endDate: Date;
+  startDate: Date | null;
+  endDate: Date | null;
   location: string;
   types: string[];
   resultUrl: string;

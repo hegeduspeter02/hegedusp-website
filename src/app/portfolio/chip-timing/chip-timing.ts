@@ -34,7 +34,10 @@ export class ChipTiming {
   protected readonly years = computed(() =>
     [
       ...new Set(
-        this.raceService.races().map((race) => race.startDate.getFullYear()),
+        this.raceService
+          .races()
+          .map((race) => race.startDate?.getFullYear())
+          .filter((year) => year !== undefined),
       ),
     ].sort((a, b) => b - a),
   );
@@ -57,7 +60,7 @@ export class ChipTiming {
   protected readonly filteredRaces = computed(() =>
     this.raceService
       .races()
-      .filter((race) => race.startDate.getFullYear() === this.selectedYear()),
+      .filter((race) => race.startDate?.getFullYear() === this.selectedYear()),
   );
 
   protected resultLink(race: Race) {

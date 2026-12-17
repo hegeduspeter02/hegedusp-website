@@ -28,8 +28,8 @@ const DEFAULT_RESULT_URL = 'https://www.raceresult.hu/hu/event/show/';
 function emptyRaceInput(race?: Race): RaceInput {
   return {
     name: race?.name ?? '',
-    startDate: race?.startDate ?? new Date(),
-    endDate: race?.endDate ?? new Date(),
+    startDate: race?.startDate ?? null,
+    endDate: race?.endDate ?? null,
     location: race?.location ?? '',
     types: race?.types ?? [],
     resultUrl: race?.resultUrl ?? DEFAULT_RESULT_URL,
@@ -111,10 +111,12 @@ export class RaceForm {
       if (this.visible()) {
         const input = emptyRaceInput(this.race());
         this.form().reset(input);
-        this.dateRange.set([
-          input.startDate,
-          input.endDate,
-        ]);
+        this.dateRange.set(
+          [
+            input.startDate,
+            input.endDate,
+          ].filter((date) => date !== null),
+        );
       }
     });
   }
