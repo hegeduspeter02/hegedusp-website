@@ -1,0 +1,16 @@
+/* Fade rows out as they scroll under the sticky (transparent) header.
+   --header-height approximates the sticky header height. */
+@keyframes fade-under-header {
+  to {
+    opacity: 0;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  .fade-row {
+    --header-height: 30px;
+    animation: fade-under-header linear both;
+    animation-timeline: view(block var(--header-height) 0);
+    animation-range: exit 0% exit 100%;
+  }
+}

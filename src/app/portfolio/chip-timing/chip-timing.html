@@ -59,6 +59,7 @@
           dataKey="id"
           size="small"
           [scrollable]="true"
+          [scrollHeight]="'calc(100vh - 20rem)'"
           [dt]="{
             headerCell: {
               background: 'transparent',
@@ -82,7 +83,7 @@
             </tr>
           </ng-template>
           <ng-template #body let-race>
-            <tr>
+            <tr class="fade-row">
               <td class="whitespace-nowrap">
                 {{ race.startDate | dateRange: race.endDate }}
               </td>

@@ -25,6 +25,7 @@ const RACERESULT_LANG_PATTERN =
     RaceTypeTag,
   ],
   templateUrl: './chip-timing.html',
+  styleUrl: './chip-timing.css',
 })
 export class ChipTiming {
   private readonly raceService = inject(RaceService);

@@ -1,23 +1,58 @@
-# CLAUDE.md
+You are an expert in TypeScript, Angular, and scalable web application development. You write functional, maintainable, performant, and accessible code following Angular and TypeScript best practices.
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+## TypeScript Best Practices
 
-## Commands
+- Use strict type checking
+- Prefer type inference when the type is obvious
+- Avoid the `any` type; use `unknown` when type is uncertain
 
-- `npm start` — dev server (`ng serve`, port 4200). `docker compose up` runs the same inside a Node 24 container.
-- `npm run build` — production build to `dist/hegedusp-website/browser` (Firebase Hosting serves this, SPA rewrite to `index.html`).
-- `npm test` — `ng test` (Vitest + jsdom). Single file: `npx ng test --include='src/app/shared/race/race.service.spec.ts'`.
-- `npm run check` / `format` / `lint` — Biome (`biome.json`), all run with `--write`, so they modify files. There is no ESLint/Prettier.
-- `npm run i18n:extract` — extract Transloco keys into `public/assets/i18n/{en,hu}.json`; `i18n:find` lists missing/unused keys.
+## Angular Best Practices
 
-## Architecture
+- Always use standalone components over NgModules
+- Must NOT set `standalone: true` inside Angular decorators. It's the default in Angular v20+.
+- Do NOT set `changeDetection: ChangeDetectionStrategy.OnPush` explicitly. `OnPush` is the default in Angular v22+.
+- Use signals for state management
+- Implement lazy loading for feature routes
+- Do NOT use the `@HostBinding` and `@HostListener` decorators. Put host bindings inside the `host` object of the `@Component` or `@Directive` decorator instead
+- Use `NgOptimizedImage` for all static images.
+  - `NgOptimizedImage` does not work for inline base64 images.
 
-Angular 22 standalone-component app (no NgModules), zoneless-style signals, PrimeNG UI + Tailwind 4, Transloco i18n, Firebase (AngularFire) backend. Components are split into `.ts`/`.html` (`.css` only where needed) and each has a colocated `.spec.ts`.
+## Accessibility Requirements
 
-- **Public site**: `Home` (hero, portfolio sections such as `portfolio/chip-timing`, footer, sidebar, language switcher).
-- **Admin area** (`/admin/dashboard`, lazy-loaded): CRUD for races and race types in `src/app/admin/`. Shared building blocks live in `admin/shared/` (`form-dialog`, `table-card`, `row-actions`, `field-row`, `field-errors`); list + form component pairs per entity (`race-list`/`race-form`). Forms use Angular Signal Forms (`@angular/forms/signals`; `p-invalid` class configured globally in `app.config.ts`), with validation in `shared/race/validation.ts`.
-- **Data layer** (`src/app/shared/`): Firestore-backed `@Injectable` services (`RaceService`, `RaceTypeService`) expose a live collection as a signal via `collectionSignal()` (`shared/firestore.ts`; empty on error) and mutation methods that trim input and set `createdAt`/`updatedAt` with `serverTimestamp()`. Firestore `Timestamp`s are converted to `Date` in the service, so domain types (`Race`) use `Date`.
-- **Auth**: single-admin model. Google popup login (`auth/auth.service.ts`); access is allowed only if `uid === environment.allowedUid` (`isAllowedUid`). `authGuard` / `guestGuard` in `auth/auth.guard.ts` gate routes. The same UID is hard-coded in `firestore.rules` (public read, writes only for that UID) — change both together.
-- **i18n**: Transloco with `en` and `hu` (default `hu`); JSON files in `public/assets/i18n`, loaded over HTTP (`app/transloco/`). Language list comes from the `Language` enum in `utils/enums.ts`; `transloco.config.ts` must stay consistent with it. Tests use `translocoTesting()` from `src/testing/transloco.ts`.
-- **Config**: `src/app/app.config.ts` wires router, PrimeNG theme (`primeng/mypreset.ts`, dark mode via `.app-dark` class), Transloco, Firebase app/auth/analytics/firestore. Firebase and PrimeNG config live in the committed `src/environments/environment.ts`.
-- Shared UI helpers: `ToastService` and `ConfirmService` wrap PrimeNG's message/confirmation services (translation-key based).
+- It MUST pass all AXE checks.
+- It MUST follow all WCAG AA minimums, including focus management, color contrast, and ARIA attributes.
+
+## Components
+
+- Keep components small and focused on a single responsibility
+- Use `input()` and `output()` functions instead of decorators
+- Use `model()` for two-way bound properties with `[(prop)]` syntax instead of pairing `input()` with `output()`
+- Use `computed()` for derived state
+- Use `linkedSignal()` for state derived from multiple reactive sources that must stay synchronized
+- Prefer inline templates for small components
+- Prefer Signal Forms (`@angular/forms/signals`) for new forms. They are stable in Angular v22+ and provide signal-based state, type-safe field access, and schema-based validation
+- When not using Signal Forms, prefer Reactive forms instead of Template-driven ones
+- Do NOT use `ngClass`, use `class` bindings instead
+- Do NOT use `ngStyle`, use `style` bindings instead
+- Do NOT import `CommonModule`, import only the directives and pipes the template uses, such as `AsyncPipe` or `DatePipe`
+- When using external templates/styles, use paths relative to the component TS file.
+
+## State Management
+
+- Use signals for local component state
+- Use `computed()` for derived state
+- Keep state transformations pure and predictable
+- Do NOT use `mutate` on signals, use `update` or `set` instead
+
+## Templates
+
+- Keep templates simple and avoid complex logic
+- Use native control flow (`@if`, `@for`, `@switch`) instead of `*ngIf`, `*ngFor`, `*ngSwitch`
+- Use the async pipe to handle observables
+- Do not assume globals like (`new Date()`) are available.
+
+## Services
+
+- Design services around a single responsibility
+- Prefer the `@Service` decorator over `@Injectable({providedIn: 'root'})` for new singleton services (Angular v22+)
+- Use the `inject()` function instead of constructor injection
