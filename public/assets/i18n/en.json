@@ -19,6 +19,7 @@
     "resultUrl": "Result link"
   },
   "common": {
+    "total": "Total: {{count}}",
     "empty": "No results found.",
     "cancel": "Cancel",
     "error": "Operation failed"

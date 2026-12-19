@@ -19,6 +19,7 @@
     "resultUrl": "Eredmény link"
   },
   "common": {
+    "total": "Összesen: {{count}}",
     "empty": "Nincs találat.",
     "cancel": "Mégse",
     "error": "A művelet sikertelen"

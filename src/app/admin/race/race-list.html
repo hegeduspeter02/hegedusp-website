@@ -67,6 +67,15 @@
         </td>
       </tr>
     </ng-template>
+    <ng-template #footer>
+      <tr>
+        <td colspan="6">
+          {{
+            'common.total' | transloco: { count: raceService.races().length }
+          }}
+        </td>
+      </tr>
+    </ng-template>
     <ng-template #emptymessage>
       <tr>
         <td colspan="6">
