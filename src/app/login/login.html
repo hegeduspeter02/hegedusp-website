@@ -2,7 +2,7 @@
   class="app-dark relative flex flex-col items-center justify-center gap-6 min-h-screen px-6 bg-zinc-950"
 >
   @if (authService.user() === null) {
-  <div class="absolute top-6 px-6">
+  <div class="absolute top-20 sm:top-6 px-6">
     <p-message severity="info" icon="pi pi-info-circle">
       {{ 'login.authorizedOnly' | transloco }}
     </p-message>
