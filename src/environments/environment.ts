@@ -2,7 +2,7 @@ export const environment = {
   allowedUid: '5tlQR1iLxoNMlkiUAGgHotp1grR2',
   firebase: {
     apiKey: 'AIzaSyBJv-Qu7ZPqFojHiwTVNI3ObuuH2Fn9Krc',
-    authDomain: 'hegedusp-website.firebaseapp.com',
+    authDomain: 'hegeduspeterlaszlo.hu',
     projectId: 'hegedusp-website',
     storageBucket: 'hegedusp-website.firebasestorage.app',
     messagingSenderId: '874961804401',

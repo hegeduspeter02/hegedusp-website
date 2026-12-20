@@ -1,7 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
-import { FirebaseError } from 'firebase/app';
 import { ButtonModule } from 'primeng/button';
 import { MessageModule } from 'primeng/message';
 import { AuthService, UnauthorizedError } from '../auth/auth.service';
@@ -23,22 +22,30 @@ export class Login {
   protected readonly loading = signal(false);
   protected readonly error = signal<string | null>(null);
 
+  constructor() {
+    void this.completeRedirectSignIn();
+  }
+
   protected async signIn() {
     this.loading.set(true);
     this.error.set(null);
     try {
       await this.authService.signInWithGoogle();
-      await this.router.navigate([
-        'admin/dashboard',
-      ]);
-    } catch (e) {
-      if (
-        e instanceof FirebaseError &&
-        (e.code === 'auth/popup-closed-by-user' ||
-          e.code === 'auth/cancelled-popup-request')
-      ) {
-        return;
+    } catch {
+      this.error.set('login.error');
+      this.loading.set(false);
+    }
+  }
+
+  private async completeRedirectSignIn() {
+    this.loading.set(true);
+    try {
+      if (await this.authService.completeRedirectSignIn()) {
+        await this.router.navigate([
+          'admin/dashboard',
+        ]);
       }
+    } catch (e) {
       this.error.set(
         e instanceof UnauthorizedError ? 'login.unauthorized' : 'login.error',
       );

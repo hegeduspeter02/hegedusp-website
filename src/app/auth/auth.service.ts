@@ -8,7 +8,8 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import {
   Auth,
   GoogleAuthProvider,
-  signInWithPopup,
+  getRedirectResult,
+  signInWithRedirect,
   signOut,
   user,
 } from '@angular/fire/auth';
@@ -33,14 +34,24 @@ export class AuthService {
   // undefined until Firebase restores the session, then User or null
   readonly user = toSignal(user(this.auth));
 
-  async signInWithGoogle(): Promise<void> {
-    const result = await runInInjectionContext(this.injector, () =>
-      signInWithPopup(this.auth, new GoogleAuthProvider()),
+  signInWithGoogle(): Promise<void> {
+    return runInInjectionContext(this.injector, () =>
+      signInWithRedirect(this.auth, new GoogleAuthProvider()),
     );
+  }
+
+  async completeRedirectSignIn(): Promise<boolean> {
+    const result = await runInInjectionContext(this.injector, () =>
+      getRedirectResult(this.auth),
+    );
+    if (!result) {
+      return false;
+    }
     if (!isAllowedUid(result.user.uid)) {
       await this.signOut();
       throw new UnauthorizedError();
     }
+    return true;
   }
 
   signOut(): Promise<void> {

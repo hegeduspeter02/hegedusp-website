@@ -1,0 +1,7 @@
+{
+  "/__/auth": {
+    "target": "https://hegedusp-website.firebaseapp.com",
+    "secure": true,
+    "changeOrigin": true
+  }
+}
